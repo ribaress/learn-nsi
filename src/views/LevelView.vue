@@ -10,6 +10,7 @@ import {
 import { projectsFor } from '../content/courses/projects.js';
 import { useCourses } from '../composables/useCourses.js';
 import AppIcon from '../components/AppIcon.vue';
+import ThemeVideos from '../components/courses/ThemeVideos.vue';
 const route = useRoute(),
   chapters = ref([]),
   error = ref(''),
@@ -91,6 +92,7 @@ watch(
           >
         </div>
         <p v-if="chapter.description">{{ chapter.description }}</p>
+        <ThemeVideos :level="levelId" :chapter="chapter.id" compact />
         <div class="course-lesson-list">
           <RouterLink
             v-for="lesson in chapter.lessons"
@@ -126,7 +128,9 @@ watch(
         >
       </section>
       <div class="course-reference-links">
-        <RouterLink :to="`/programme?niveau=${levelId}`" class="text-link"
+        <RouterLink :to="`/videos?niveau=${levelId}`" class="text-link"
+          >Toutes les vidéos de {{ level.short }}</RouterLink
+        ><RouterLink :to="`/programme?niveau=${levelId}`" class="text-link"
           >Voir la correspondance avec le programme</RouterLink
         ><a
           :href="officialSource(levelId)?.url"

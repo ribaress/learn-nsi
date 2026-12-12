@@ -170,6 +170,19 @@ function validActivity(activity, missionId) {
   }
   return true;
 }
+// Marques « vue » et notes des vidéos explicatives : champ facultatif, absent des
+// sauvegardes plus anciennes. Clé : niveau/chapitre/identifiant YouTube.
+export function validVideos(videos) {
+  if (!plain(videos) || Object.keys(videos).length > 200) return false;
+  return Object.entries(videos).every(
+    ([key, value]) =>
+      /^(snt|premiere|terminale)\/[a-z0-9-]{1,40}\/[A-Za-z0-9_-]{11}$/.test(key) &&
+      plain(value) &&
+      Object.keys(value).every((field) => ['watched', 'note'].includes(field)) &&
+      (value.watched === undefined || typeof value.watched === 'boolean') &&
+      (value.note === undefined || (typeof value.note === 'string' && value.note.length <= 2000))
+  );
+}
 export function parseExport(text) {
   let data;
   try {
@@ -197,6 +210,7 @@ export function parseExport(text) {
     data.formatVersion = 2;
   }
   if (!validCourses(p.courses)) fail();
+  if (p.videos !== undefined && !validVideos(p.videos)) fail();
   for (const [id, extension] of Object.entries(p.extensions)) {
     if (
       !['premiere', 'terminale'].includes(id) ||
@@ -274,7 +288,7 @@ export function courseLessonComplete(entry, exerciseIds) {
     (exerciseIds.length === 3 ||
       (entry.requiredExerciseIds?.length > 0 &&
         exerciseIds.length === entry.requiredExerciseIds.length &&
-        exerciseIds.every(id => entry.requiredExerciseIds.includes(id)))) &&
+        exerciseIds.every((id) => entry.requiredExerciseIds.includes(id)))) &&
     exerciseIds.every((id) =>
       ['autonome', 'accompagne'].includes(entry.exercises?.[id]?.success)
     ) &&
@@ -314,10 +328,14 @@ function validCourses(courses) {
         return false;
       if (lesson.discoveryAnswer !== undefined && typeof lesson.discoveryAnswer !== 'string')
         return false;
-      if (lesson.requiredExerciseIds !== undefined &&
-        (!Array.isArray(lesson.requiredExerciseIds) || !lesson.requiredExerciseIds.length ||
+      if (
+        lesson.requiredExerciseIds !== undefined &&
+        (!Array.isArray(lesson.requiredExerciseIds) ||
+          !lesson.requiredExerciseIds.length ||
           new Set(lesson.requiredExerciseIds).size !== lesson.requiredExerciseIds.length ||
-          !lesson.requiredExerciseIds.every(slug))) return false;
+          !lesson.requiredExerciseIds.every(slug))
+      )
+        return false;
       if (
         lesson.readingChecks !== undefined &&
         (!plain(lesson.readingChecks) ||

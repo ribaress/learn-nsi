@@ -11,6 +11,7 @@ const { storage } = useProgress();
 const nav = [
   { to: '/', label: 'Mon parcours', icon: 'home' },
   { to: '/programme', label: 'Les programmes', icon: 'book' },
+  { to: '/videos', label: 'Vidéos', icon: 'video' },
   { to: '/annales', label: 'Annales guidées', icon: 'code' },
   { to: '/competences', label: 'Mes compétences', icon: 'skills' },
   { to: '/sauvegarde', label: 'Ma sauvegarde', icon: 'save' },

@@ -64,9 +64,13 @@ function resetFilters() {
       <div>
         <strong>{{ annales.length }} tutoriels · 2021 à 2026</strong>
         <p>
-          Les sujets des Centres étrangers sont travaillés en entier, exercice par exercice.
-          Les autres écrits et pratiques proposent une sélection guidée. Chaque fiche donne accès au sujet officiel.
+          Les sujets écrits de Métropole (jours 1 et 2) et des Centres étrangers sont travaillés en
+          entier, exercice par exercice. La banque pratique propose une sélection guidée. Chaque
+          fiche donne accès au sujet officiel.
         </p>
+        <RouterLink :to="{ path: '/annales', query: { centre: 'metropole' } }" class="text-link"
+          >Métropole · les deux jours de chaque année →</RouterLink
+        >
         <RouterLink
           :to="{ path: '/annales', query: { centre: 'centres-etrangers' } }"
           class="text-link"
@@ -77,7 +81,8 @@ function resetFilters() {
         <strong>2025 et 2026 : à toi de résoudre</strong>
         <p>
           Deux pistes restent disponibles. Pour un sujet complet, le corrigé d’un exercice s’ouvre
-          après toutes ses questions réussies. Pour une fiche de trois ateliers, il s’ouvre après les trois réussites.
+          après toutes ses questions réussies. Pour une fiche de trois ateliers, il s’ouvre après
+          les trois réussites.
         </p>
       </div>
     </section>
@@ -150,7 +155,9 @@ function resetFilters() {
         <p class="annale-access small">
           {{
             annale.year >= 2025
-              ? annale.coverage === 'complete' ? 'Corrigés débloqués exercice par exercice après réussite' : 'Corrigé après les trois ateliers réussis'
+              ? annale.coverage === 'complete'
+                ? 'Corrigés débloqués exercice par exercice après réussite'
+                : 'Corrigé après les trois ateliers réussis'
               : 'Résolution consultable pendant le travail'
           }}
         </p>
@@ -166,8 +173,9 @@ function resetFilters() {
     </section>
     <p class="annales-credit small muted">
       Les sujets sont officiels ; les tutoriels et corrigés sont des propositions pédagogiques
-      d’Atelier NSI. Les douze sujets des Centres étrangers sont complets ; le catalogue reste une
-      sélection de sessions, avec des extraits guidés pour les autres centres et la pratique.
+      d’Atelier NSI. Les douze sujets Métropole et les douze sujets des Centres étrangers sont
+      complets ; le catalogue reste une sélection de sessions : les autres centres (Amérique du
+      Nord, Asie, Polynésie…) n’y figurent pas et la pratique est guidée par extraits.
     </p>
   </div>
 </template>

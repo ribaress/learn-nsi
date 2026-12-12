@@ -32,7 +32,8 @@ import {
   PhTrash,
   PhArrowSquareOut,
   PhSparkle,
-  PhStarFour
+  PhStarFour,
+  PhMonitorPlay
 } from '@phosphor-icons/vue';
 defineProps({
   name: String,
@@ -72,7 +73,8 @@ const icons = {
   trash: PhTrash,
   external: PhArrowSquareOut,
   sparkle: PhSparkle,
-  starFour: PhStarFour
+  starFour: PhStarFour,
+  video: PhMonitorPlay
 };
 </script>
 <template>

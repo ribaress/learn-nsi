@@ -7,17 +7,24 @@ import { useCourses } from '../composables/useCourses.js';
 import CourseExercise from '../components/courses/CourseExercise.vue';
 import RichText from '../components/courses/RichText.vue';
 
-const route = useRoute(), router = useRouter();
+const route = useRoute(),
+  router = useRouter();
 const tutorial = ref(null),
   loading = ref(false),
   error = ref('');
 const { entry, exerciseEntry } = useCourses('terminale');
 const saved = computed(() => (tutorial.value ? entry(tutorial.value.id) : null));
 const sections = computed(() => tutorial.value?.sections || []);
-const activeSection = computed(() => sections.value.find(section => section.id === route.query.exercice) || sections.value[0]);
+const activeSection = computed(
+  () => sections.value.find((section) => section.id === route.query.exercice) || sections.value[0]
+);
 const exercises = computed(() => activeSection.value?.exercises || tutorial.value?.exercises || []);
-const unlocked = computed(() => tutorial.value && correctionAvailable(tutorial.value, saved.value, activeSection.value?.id));
-const allUnlocked = computed(() => tutorial.value && correctionAvailable(tutorial.value, saved.value));
+const unlocked = computed(
+  () => tutorial.value && correctionAvailable(tutorial.value, saved.value, activeSection.value?.id)
+);
+const allUnlocked = computed(
+  () => tutorial.value && correctionAvailable(tutorial.value, saved.value)
+);
 const solved = computed(() => tutorial.value && annaleSolved(tutorial.value, saved.value));
 const successes = computed(
   () =>
@@ -26,7 +33,9 @@ const successes = computed(
     ).length || 0
 );
 function successCount(section) {
-  return section.exercises.filter(e => ['autonome', 'accompagne'].includes(saved.value?.exercises[e.id]?.success)).length;
+  return section.exercises.filter((e) =>
+    ['autonome', 'accompagne'].includes(saved.value?.exercises[e.id]?.success)
+  ).length;
 }
 function selectSection(id) {
   router.replace({ query: { ...route.query, exercice: id } });
@@ -43,7 +52,8 @@ watch(
       const result = await loadAnnale(id);
       if (token === request) {
         tutorial.value = result;
-        if (result?.sections) entry(result.id).requiredExerciseIds = result.exercises.map(e => e.id);
+        if (result?.sections)
+          entry(result.id).requiredExerciseIds = result.exercises.map((e) => e.id);
       }
     } catch {
       if (token === request)
@@ -93,7 +103,13 @@ function goToExercise(id) {
           >{{ tutorial.sourceLabel || 'Ouvrir le sujet officiel (PDF)' }} ↗</a
         >
         <p v-if="tutorial.sourceIndexUrl" class="small">
-          <a :href="tutorial.sourceIndexUrl" target="_blank" rel="noopener noreferrer" class="text-link">Retrouver les annales sur Pixees ↗</a>
+          <a
+            :href="tutorial.sourceIndexUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+            >Retrouver les annales sur Pixees ↗</a
+          >
         </p>
         <details>
           <summary>Périmètre et adaptations de ce tutoriel</summary>
@@ -106,11 +122,23 @@ function goToExercise(id) {
       </section>
       <nav v-if="sections.length" class="panel annale-section-nav" aria-label="Exercices du sujet">
         <h2>Tous les exercices du sujet</h2>
-        <p>{{ sections.length }} exercices · {{ tutorial.exercises.length }} questions et sous-questions. Tu peux les travailler dans l’ordre de ton choix.</p>
+        <p>
+          {{ sections.length }} exercices · {{ tutorial.exercises.length }} questions et
+          sous-questions. Tu peux les travailler dans l’ordre de ton choix.
+        </p>
         <div class="annale-section-buttons">
-          <button v-for="section in sections" :key="section.id" type="button" class="annale-section-button" :aria-pressed="section.id === activeSection.id" @click="selectSection(section.id)">
+          <button
+            v-for="section in sections"
+            :key="section.id"
+            type="button"
+            class="annale-section-button"
+            :aria-pressed="section.id === activeSection.id"
+            @click="selectSection(section.id)"
+          >
             <strong>{{ section.title }}</strong>
-            <span>{{ successCount(section) }} / {{ section.exercises.length }} questions réussies</span>
+            <span
+              >{{ successCount(section) }} / {{ section.exercises.length }} questions réussies</span
+            >
           </button>
         </div>
       </nav>
@@ -134,7 +162,9 @@ function goToExercise(id) {
       </section>
       <section class="panel annale-progress" aria-label="Progression du tutoriel">
         <div>
-          <strong v-if="activeSection">{{ successes }} / {{ exercises.length }} questions réussies dans cet exercice</strong>
+          <strong v-if="activeSection"
+            >{{ successes }} / {{ exercises.length }} questions réussies dans cet exercice</strong
+          >
           <strong v-else>{{ successes }} / {{ exercises.length }} ateliers réussis</strong>
           <p class="small">
             Réponses, code et indices sont sauvegardés avec ton parcours de terminale.
@@ -146,7 +176,9 @@ function goToExercise(id) {
             {{
               unlocked
                 ? 'Tu peux maintenant comparer ton raisonnement avec les résolutions.'
-                : activeSection ? 'Réussis toutes les questions de cet exercice pour ouvrir sa correction. Les autres exercices restent indépendants.' : 'Réussis les trois ateliers. Un essai ou une autoévaluation ne suffit pas.'
+                : activeSection
+                  ? 'Réussis toutes les questions de cet exercice pour ouvrir sa correction. Les autres exercices restent indépendants.'
+                  : 'Réussis les trois ateliers. Un essai ou une autoévaluation ne suffit pas.'
             }}
           </p>
         </div>
@@ -161,7 +193,8 @@ function goToExercise(id) {
           :key="exercise.id"
           :href="`#/annales/${tutorial.id}#exercice-${exercise.id}`"
           @click.prevent="goToExercise(exercise.id)"
-          >{{ exercise.officialQuestion ? `Q${exercise.officialQuestion}` : index + 1 }}. {{ exercise.title }}</a
+          >{{ exercise.officialQuestion ? `Q${exercise.officialQuestion}` : index + 1 }}.
+          {{ exercise.title }}</a
         >
       </nav>
       <section
@@ -174,14 +207,26 @@ function goToExercise(id) {
         <div v-if="exercise.writingPrompt" class="annale-writing">
           <p><RichText :text="exercise.writingPrompt" /></p>
           <label :for="`brouillon-${exercise.id}`">Ton brouillon de justification</label>
-          <textarea :id="`brouillon-${exercise.id}`" v-model="exerciseEntry(tutorial.id, exercise.id, exercise.starter).draft" rows="5" placeholder="Rédige, dessine sous forme de texte ou explique les étapes de ton raisonnement."></textarea>
-          <p class="small muted">Ce brouillon est sauvegardé. La question ci-dessous vérifie un résultat ciblé ; elle ne note pas ta rédaction libre.</p>
+          <textarea
+            :id="`brouillon-${exercise.id}`"
+            v-model="exerciseEntry(tutorial.id, exercise.id, exercise.starter).draft"
+            rows="5"
+            placeholder="Rédige, dessine sous forme de texte ou explique les étapes de ton raisonnement."
+          ></textarea>
+          <p class="small muted">
+            Ce brouillon est sauvegardé. La question ci-dessous vérifie un résultat ciblé ; elle ne
+            note pas ta rédaction libre.
+          </p>
         </div>
         <CourseExercise
           :exercise="exercise"
           :entry="exerciseEntry(tutorial.id, exercise.id, exercise.starter)"
           :index="index"
-          :label="exercise.officialQuestion ? `Question ${exercise.officialQuestion}` : `Atelier ${index + 1}`"
+          :label="
+            exercise.officialQuestion
+              ? `Question ${exercise.officialQuestion}`
+              : `Atelier ${index + 1}`
+          "
           :solution-locked="!unlocked"
           :official-reference="tutorial.reference"
         />

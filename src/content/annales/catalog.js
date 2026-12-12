@@ -140,16 +140,22 @@ export const annales = [
     module: 'practical'
   }
 ]
+  .concat(metropoleDay2)
   .map((item) => ({ ...item, centre: item.format === 'pratique' ? 'national' : 'metropole' }))
   .concat(foreignAnnales, foreignGroup2Annales)
-  .map(item => item.centre === 'centres-etrangers' ? {
-    ...item,
-    title: `Sujet complet · ${item.reference}`,
-    scope: 'Tous les exercices du sujet et toutes leurs sous-questions, avec guidage, vérifications et résolutions.',
-    duration: 210,
-    coverage: 'complete',
-    sourceIndexUrl: 'https://pixees.fr/informatiquelycee/term/'
-  } : item)
+  .map((item) =>
+    item.format === 'ecrit'
+      ? {
+          ...item,
+          title: `Sujet complet · ${item.reference}`,
+          scope:
+            'Tous les exercices du sujet et toutes leurs sous-questions, avec guidage, vérifications et résolutions.',
+          duration: 210,
+          coverage: 'complete',
+          sourceIndexUrl: 'https://pixees.fr/informatiquelycee/term/'
+        }
+      : item
+  )
   .sort((a, b) => a.year - b.year);
 
 export async function loadAnnale(id) {
@@ -161,8 +167,9 @@ export async function loadAnnale(id) {
     'centres-etrangers': () => import('./centres-etrangers.js'),
     'centres-etrangers-groupe2': () => import('./centres-etrangers-groupe2.js')
   };
-  const content = await loaders[summary.module]();
-  const tutorial = content.default[id];
+  // Les fiches du jour 2 de Métropole n’ont pas d’ancien extrait à trois ateliers.
+  const content = summary.module ? await loaders[summary.module]() : { default: {} };
+  const tutorial = content.default[id] || { exercises: [] };
   if (summary.coverage === 'complete') {
     const completeLoaders = {
       2021: () => import('./complete/2021.js'),
@@ -172,7 +179,11 @@ export async function loadAnnale(id) {
       2025: () => import('./complete/2025.js'),
       2026: () => import('./complete/2026.js')
     };
-    const full = (await completeLoaders[summary.year]()).default[id];
+    const load =
+      summary.centre === 'metropole'
+        ? metropoleLoaders[summary.year]
+        : completeLoaders[summary.year];
+    const full = (await load()).default[id];
     return assembleAnnale(summary, tutorial, full);
   }
   return {
@@ -187,3 +198,4 @@ export async function loadAnnale(id) {
 import { foreignAnnales } from './centres-etrangers-catalog.js';
 import { foreignGroup2Annales } from './centres-etrangers-groupe2-catalog.js';
 import { assembleAnnale } from './assemble.js';
+import { metropoleDay2, metropoleLoaders } from './metropole/index.js';

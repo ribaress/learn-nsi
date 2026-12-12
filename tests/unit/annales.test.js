@@ -63,8 +63,9 @@ describe('corrigés des annales', () => {
       expect(loaded.sourceUrl).toMatch(
         /^https:\/\/(?:sti\.eduscol\.education\.fr|eduscol\.education\.gouv\.fr|www\.education\.gouv\.fr|sujets\.examens-concours\.gouv\.fr)\//
       );
-      if (item.centre === 'centres-etrangers') {
-        expect(loaded.sections).toHaveLength(item.year < 2023 ? 5 : 3);
+      if (item.format === 'ecrit') {
+        expect(loaded.coverage).toBe('complete');
+        expect(loaded.sections.length).toBeGreaterThanOrEqual(3);
         expect(loaded.exercises.length).toBe(loaded.inventory.length);
       } else expect(loaded.exercises).toHaveLength(3);
       for (const exercise of loaded.exercises) {
@@ -76,6 +77,16 @@ describe('corrigés des annales', () => {
         }
       }
     }
+  });
+  it('propose les deux jours de Métropole en sujets complets pour chaque année', () => {
+    const metropole = filterAnnales(annales, { centre: 'metropole', format: 'ecrit' });
+    for (const year of [2021, 2022, 2023, 2024, 2025, 2026]) {
+      const sujets = metropole.filter((item) => item.year === year);
+      expect(sujets, String(year)).toHaveLength(2);
+      expect(sujets.map((item) => item.reference.slice(3, 8)).sort()).toEqual(['NSIJ1', 'NSIJ2']);
+      expect(sujets.every((item) => item.coverage === 'complete')).toBe(true);
+    }
+    expect(new Set(annales.map((item) => item.reference)).size).toBe(annales.length);
   });
   it('refuse un simple essai, une autoévaluation ou une réussite partielle en 2025 et 2026', () => {
     for (const year of [2025, 2026]) {

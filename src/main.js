@@ -10,6 +10,7 @@ import HomeView from './views/HomeView.vue';
 import './style.css';
 import './courses.css';
 import './annales.css';
+import './videos.css';
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
@@ -23,6 +24,11 @@ const router = createRouter({
       path: '/annales/:id',
       component: () => import('./views/AnnaleTutorialView.vue'),
       meta: { title: 'Résoudre un sujet officiel' }
+    },
+    {
+      path: '/videos',
+      component: () => import('./views/VideosView.vue'),
+      meta: { title: 'Les vidéos explicatives' }
     },
     {
       path: '/niveau/:niveau',

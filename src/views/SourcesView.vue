@@ -77,6 +77,13 @@ import { sources } from '../content/missions.js';
           >Terminale NSI · Gilles Lassus</a
         >. Les mentions de licence et leurs éventuelles limites figurent sur chaque adaptation.
       </p>
+      <p>
+        Les <RouterLink to="/videos" class="text-link">vidéos explicatives</RouterLink> sont
+        intégrées depuis YouTube et restent la propriété de leurs auteurs, nommés sur chaque carte.
+        Rien n’est chargé depuis YouTube avant le clic de l’élève ; la lecture utilise alors le
+        domaine youtube-nocookie.com. Les questions de visionnage et leurs réponses proposées sont
+        rédigées par Atelier NSI à partir du cours, pas à partir d’une transcription des vidéos.
+      </p>
     </section>
     <section class="sources-section">
       <h2>Les programmes officiels</h2>

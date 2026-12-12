@@ -1,4 +1,23 @@
 import { test, expect } from '@playwright/test';
+import { loadAnnale } from '../../src/content/annales/catalog.js';
+
+// Les sujets complets des Centres étrangers affichent un exercice officiel à la fois ;
+// la réussite de toutes ses questions débloque seulement la correction de cet exercice.
+async function officialExercise(id, sectionId = 'e1') {
+  const annale = await loadAnnale(id);
+  return annale.sections.find((section) => section.id === sectionId).exercises;
+}
+
+async function solve(exercise, question) {
+  if (question.kind === 'answer') {
+    await exercise.getByLabel('Ta réponse', { exact: true }).fill(question.answer);
+    await exercise.getByRole('button', { name: 'Vérifier ma réponse' }).click();
+  } else {
+    await exercise.locator('.python-editor textarea').fill(question.solution);
+    await exercise.getByRole('button', { name: 'Exécuter les tests', exact: true }).click();
+  }
+  await expect(exercise.locator('.course-status.done')).toBeVisible({ timeout: 20000 });
+}
 
 test('filtrer les annales et ouvrir une référence officielle', async ({ page }) => {
   await page.goto('/#/annales');
@@ -6,7 +25,8 @@ test('filtrer les annales et ouvrir une référence officielle', async ({ page }
     page.getByRole('heading', { name: 'Les annales guidées', exact: true })
   ).toBeVisible();
   await page.getByLabel('Année').selectOption('2026');
-  await expect(page.locator('.annale-card')).toHaveCount(4);
+  // Centres étrangers groupes 1 et 2, Métropole jours 1 et 2, banque pratique.
+  await expect(page.locator('.annale-card')).toHaveCount(5);
   await page.getByLabel('Format').selectOption('pratique');
   await expect(page.locator('.annale-card')).toHaveCount(1);
   await page.getByRole('link', { name: /Codage RLE/ }).click();
@@ -58,7 +78,8 @@ test('groupe 2 : lien direct, filtres combinés et retour aux autres centres', a
   await page.getByRole('combobox', { name: 'Centre', exact: true }).selectOption('metropole');
   await expect(page.getByRole('combobox', { name: 'Groupe', exact: true })).toHaveCount(0);
   await expect(page).not.toHaveURL(/groupe=/);
-  await expect(page.locator('.annale-card')).toHaveCount(1);
+  // Métropole 2023 : jour 1 et jour 2.
+  await expect(page.locator('.annale-card')).toHaveCount(2);
 });
 
 test('groupe 2 en 2025 : déblocage après trois réussites et persistance', async ({ page }) => {
@@ -124,12 +145,14 @@ test('Centres étrangers 2026 : les essais de tri ne révèlent pas le score à 
   await expect(page.getByText('Corrigé débloqué', { exact: true })).toBeVisible();
 });
 
-test('2026 : seules les trois réponses justes débloquent les résolutions, avec reprise', async ({
+test('Métropole 2026 : seul un exercice entièrement réussi débloque sa résolution, avec reprise', async ({
   page
 }) => {
+  test.setTimeout(180000);
+  const questions = await officialExercise('annale-2026-ecrit-reseau');
   await page.goto('/#/annales/annale-2026-ecrit-reseau');
   const exercises = page.locator('.course-exercise');
-  await expect(exercises).toHaveCount(3);
+  await expect(exercises).toHaveCount(questions.length);
   await expect(page.locator('.exercise-solution')).toHaveCount(0);
   await expect(page.locator('.annale-resolution')).toHaveCount(0);
   await exercises.nth(0).getByRole('button', { name: 'Afficher un indice', exact: true }).click();
@@ -141,18 +164,16 @@ test('2026 : seules les trois réponses justes débloquent les résolutions, ave
   await exercises.nth(0).getByLabel('Ta réponse', { exact: true }).fill('incorrect');
   await exercises.nth(0).getByRole('button', { name: 'Vérifier ma réponse' }).click();
   await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
-  const responses = [
-    '["10101100.00010000.00100000.00001111","11111111.11111111.11110000.00000000"]',
-    '[4094,"172.16.32.1","172.16.47.254"]',
-    '172.16.47.254'
-  ];
-  for (const [index, response] of responses.entries()) {
-    await exercises.nth(index).getByLabel('Ta réponse', { exact: true }).fill(response);
-    await exercises.nth(index).getByRole('button', { name: 'Vérifier ma réponse' }).click();
-    if (index < 2) await expect(page.locator('.exercise-solution')).toHaveCount(0);
+  const last = questions.length - 1;
+  for (const [index, question] of questions.entries()) {
+    if (index === last) continue;
+    await solve(exercises.nth(index), question);
   }
+  await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
+  await expect(page.locator('.exercise-solution')).toHaveCount(0);
+  await solve(exercises.nth(last), questions[last]);
   await expect(page.getByText('Corrigé débloqué', { exact: true })).toBeVisible();
-  await expect(page.locator('.exercise-solution')).toHaveCount(3);
+  await expect(page.locator('.exercise-solution')).toHaveCount(questions.length);
   await page.locator('.annale-resolution summary').first().click();
   await expect(
     page
@@ -162,6 +183,29 @@ test('2026 : seules les trois réponses justes débloquent les résolutions, ave
   ).toBeVisible();
   await page.reload();
   await expect(page.getByText('Corrigé débloqué', { exact: true })).toBeVisible();
+  await page
+    .getByRole('navigation', { name: 'Exercices du sujet' })
+    .getByRole('button')
+    .nth(1)
+    .click();
+  await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
+  await expect(page.locator('.exercise-solution')).toHaveCount(0);
+});
+
+test('Métropole : chaque année propose les sujets complets des deux jours', async ({ page }) => {
+  await page.goto('/#/annales?centre=metropole');
+  await expect(page.locator('.annale-card')).toHaveCount(12);
+  await page.getByLabel('Rechercher', { exact: true }).fill('NSIJ2');
+  await expect(page.locator('.annale-card')).toHaveCount(6);
+  await page.getByRole('link', { name: 'Sujet complet · 26-NSIJ2ME1', exact: true }).click();
+  await expect(page.getByRole('link', { name: /Ouvrir le sujet officiel/ })).toHaveAttribute(
+    'href',
+    /^https:\/\/sti\.eduscol\.education\.fr\//
+  );
+  await expect(
+    page.getByRole('navigation', { name: 'Exercices du sujet' }).getByRole('button')
+  ).toHaveCount(3);
+  await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
 });
 
 test('2025 : pas de modèle ni de résolution après un essai SQL incorrect', async ({ page }) => {

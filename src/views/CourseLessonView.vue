@@ -11,6 +11,7 @@ import GameProgress from '../components/courses/GameProgress.vue';
 import { unlockedStep, exerciseAttempted } from '../domain/learning-path.js';
 import ReadingCheckpoint from '../components/courses/ReadingCheckpoint.vue';
 import DataLab from '../components/courses/DataLab.vue';
+import ThemeVideos from '../components/courses/ThemeVideos.vue';
 const route = useRoute(),
   lesson = ref(null),
   chapter = ref(null),
@@ -146,6 +147,7 @@ function readingEntry(field, index, initial) {
             {{ lesson.prerequisites.join(' · ') }}
           </p>
         </div>
+        <ThemeVideos v-if="chapter" :level="levelId" :chapter="chapter.id" compact />
         <section v-if="lesson.prerequisiteRecap?.length" class="lesson-prerequisites">
           <h2>Les mots et les outils dont tu as besoin</h2>
           <p class="small">

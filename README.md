@@ -12,51 +12,105 @@ L’ancien chapitre « Du problème à la solution » reste disponible comme ate
 - **Première NSI** : histoire, représentations des données, types construits, tables, interactions Web, machines et systèmes, programmation et algorithmique.
 - **Terminale NSI** : histoire, structures, bases de données et SQL, architectures et réseaux, langages et programmation, algorithmique.
 
-L’accueil donne accès aux niveaux ; **Les programmes** affiche la correspondance capacité → leçon et la page du programme officiel. Dans chaque niveau, un bouton reprend la dernière leçon. Les sommaires sont légers ; le contenu complet est chargé par chapitre lors de son ouverture.
+L’accueil donne accès aux niveaux ; **Vidéos** regroupe les vidéos explicatives de chaque thème ; **Les programmes** affiche la correspondance capacité → leçon et la page du programme officiel. Dans chaque niveau, un bouton reprend la dernière leçon. Les sommaires sont légers ; le contenu complet est chargé par chapitre lors de son ouverture.
 
 Les cinq projets sont un reportage numérique responsable en SNT, un tableau de bord CSV et un quiz Web en première, un labyrinthe et une médiathèque SQL en terminale. Leurs étapes, données, exemples, outils, tests et corrigés restent dans le site.
 
+## Les vidéos explicatives
+
+Chaque thème des trois parcours, soit les **22 chapitres**, propose **deux ou trois vidéos explicatives en français**. Une vidéo permet de découvrir le thème et les autres de l’approfondir. Elles sont accessibles :
+
+- dans la page **Vidéos** du menu : **http://localhost:4173/#/videos** en développement, **http://localhost:4174/#/videos** pour le build. Ajouter `?niveau=snt`, `?niveau=premiere` ou `?niveau=terminale` pour ouvrir directement un niveau ;
+- dans chaque chapitre de la page d’un niveau, et à l’étape « Comprendre » de chaque leçon, sous la forme d’un bloc « Le thème en vidéo » replié par défaut ;
+- depuis l’accueil.
+
+**Fonctionnement pédagogique.** La page rappelle une méthode de visionnage actif : lire les questions avant, mettre en pause pendant, reformuler après. Chaque thème propose trois questions de visionnage. Leur réponse possible reste repliée jusqu’à ce que l’élève choisisse de comparer. Chaque vidéo comporte une case « J’ai regardé cette vidéo en entier » et un champ « Ce que je retiens ». Ces deux éléments sont sauvegardés dans `progress.videos`, inclus dans l’export JSON et vérifiés à l’import. Ils ne donnent pas d’XP et ne valident aucune leçon : la vidéo complète le cours sans le remplacer.
+
+**Respect de la vie privée.** Rien n’est demandé à YouTube avant le clic de l’élève : la carte affiche un aperçu local, sans miniature distante. Au clic, le lecteur est chargé depuis `youtube-nocookie.com`, avec sous-titres français demandés quand ils existent. Un lien « Ouvrir sur YouTube » est aussi proposé.
+
+**Organisation.** `src/content/video-list.js` contient les vidéos par niveau et par chapitre : identifiant YouTube, titre et chaîne repris de l’oEmbed, durée, rôle (`intro` ou `approfondissement`) et résumé. `src/content/videos.js` contient les questions de visionnage et les fonctions utilitaires. Les composants sont `src/components/courses/ThemeVideos.vue` et `VideoCard.vue`, la page `src/views/VideosView.vue` et les styles `src/videos.css`.
+
+**Ajouter ou remplacer une vidéo.**
+
+1. Vérifier que l’intégration est autorisée. L’adresse `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=IDENTIFIANT&format=json` doit répondre en JSON ; une erreur 401 signifie que l’intégration est interdite.
+2. Recopier le titre et la chaîne renvoyés.
+3. Relever la durée en secondes.
+4. Ajouter l’entrée dans `video-list.js`.
+5. Lancer les vérifications :
+
+```sh
+npm test -- tests/unit/videos.test.js
+npm run test:e2e -- videos.spec.js
+```
+
+Le test unitaire vérifie que chaque chapitre a au moins une vidéo et trois questions, que les identifiants et durées sont valides, et que la sauvegarde refuse des données mal formées. Le test navigateur vérifie qu’aucune requête vers YouTube ne part avant le clic. Il vérifie aussi la conservation de la marque « vue » après rechargement, la présence du bloc dans chaque chapitre et l’affichage à 360 px. Il intercepte les appels à YouTube et ne nécessite donc pas Internet.
+
+**Limites.**
+
+- Les vidéos appartiennent à leurs auteurs et nécessitent Internet.
+- Un réseau d’établissement peut bloquer YouTube, et une vidéo peut être retirée ou rendue non intégrable après la vérification du 12 décembre 2026. Relancer la vérification oEmbed avant une séance importante.
+- Les questions et réponses sont rédigées à partir du cours du site, pas d’une transcription : une vidéo peut employer un vocabulaire un peu différent ou simplifier.
+- Pour plusieurs vidéos dont la description YouTube est vide (notamment Les Bons Profs), le résumé a été rédigé à partir du titre.
+- Les vidéos n’ont pas été visionnées intégralement par un enseignant : un visionnage préalable reste recommandé avant de les proposer en classe.
+
 ## Les annales guidées
 
-La rubrique **Annales guidées**, dans la navigation et depuis la terminale, propose **22 tutoriels et 66 ateliers supplémentaires**, sur une sélection de sujets officiels de **2021 à 2026**. Elle est accessible à **http://localhost:4173/#/annales** en développement, ou **http://localhost:4174/#/annales** dans l’aperçu du build. Des filtres permettent de choisir le centre, le groupe des Centres étrangers, l’année, le format écrit/pratique et le thème ou la référence. La recherche reconnaît aussi le nom de la session et la zone, avec ou sans accents.
+La rubrique **Annales guidées**, dans la navigation et depuis la terminale, propose **28 tutoriels** sur des sujets officiels de **2021 à 2026** : **12 sujets complets de Métropole** (jours 1 et 2 de chaque année, 44 exercices officiels, 428 questions et sous-questions), **12 sujets complets des Centres étrangers** (44 exercices officiels, 373 questions) et **4 extraits guidés** de la banque pratique (12 ateliers). Elle est accessible à **http://localhost:4173/#/annales** en développement, ou **http://localhost:4174/#/annales** dans l’aperçu du build. Des filtres permettent de choisir le centre, le groupe des Centres étrangers, l’année, le format écrit/pratique et le thème ou la référence. La recherche reconnaît aussi le nom de la session et la zone, avec ou sans accents.
 
 ### Centres étrangers
 
-La sélection **Centres étrangers** comporte **12 tutoriels, un par groupe et par année de 2021 à 2026**, soit **36 ateliers**. Accès direct : **http://localhost:4173/#/annales?centre=centres-etrangers** en développement ou **http://localhost:4174/#/annales?centre=centres-etrangers** pour le build. Les deux groupes sont affichés par défaut. Les filtres Centre et Groupe sont conservés dans l’adresse et se combinent avec l’année et la recherche. Ajouter `&groupe=1` ou `&groupe=2` au lien sélectionne un groupe directement. Changer de centre efface le filtre de groupe. Les tutoriels Métropole restent disponibles. La banque pratique est nationale : elle est distincte des centres d’examen de l’écrit et possède sa propre option dans le filtre.
+La sélection **Centres étrangers** comporte **12 sujets, un par groupe et par année de 2021 à 2026**, traités **en entier** : tous les exercices et toutes leurs sous-questions, soit 44 exercices officiels et 373 questions. Dans le catalogue, chaque carte s’intitule « Sujet complet · » suivi de la référence. La fiche affiche un exercice officiel à la fois ; des boutons permettent de passer de l’un à l’autre dans l’ordre choisi, avec le nombre de questions réussies. Accès direct : **http://localhost:4173/#/annales?centre=centres-etrangers** en développement ou **http://localhost:4174/#/annales?centre=centres-etrangers** pour le build. Les deux groupes sont affichés par défaut. Les filtres Centre et Groupe sont conservés dans l’adresse et se combinent avec l’année et la recherche. Ajouter `&groupe=1` ou `&groupe=2` au lien sélectionne un groupe directement. Changer de centre efface le filtre de groupe. La banque pratique est nationale : elle est distincte des centres d’examen de l’écrit et possède sa propre option dans le filtre.
 
 **Groupe 1** :
 
-| Année | Référence      | Extrait guidé                                                                                 |
-| ----- | -------------- | --------------------------------------------------------------------------------------------- |
-| 2021  | `21-NSIJ1G11`  | Arbres binaires de recherche : insertion, bornes et parcours infixe.                          |
-| 2022  | `22-NSIJ1G11`  | Jours, mois, modulo et calcul du lendemain, sans années bissextiles.                          |
-| 2023  | `23-NSIJ1G11`  | Catalogue de podcasts : sélection SQL, suppression d’un doublon et correction d’un animateur. |
-| 2024  | `24-NSIG11BIS` | **Sujet bis** : solitaire bulgare, état suivant, stabilité et cycles.                         |
-| 2025  | `25-NSIJ1G11`  | Radiosondes : horodatages, limites d’altitude et numéros de série uniques.                    |
-| 2026  | `26-NSIJ1G11`  | Athlètes : conversion des performances en points et tri par score décroissant.                |
+| Année | Référence      | Exercices du sujet                                                                                |
+| ----- | -------------- | ------------------------------------------------------------------------------------------------- |
+| 2021  | `21-NSIJ1G11`  | Code de César ; flotte de vélos ; arbre binaire de recherche ; adressage IPv4 ; piles.            |
+| 2022  | `22-NSIJ1G11`  | Calendrier ; panier automatique ; dossiers et fichiers ; base météorologique ; SoC et protocoles. |
+| 2023  | `23-NSIJ1G11`  | Podcasts et SQL ; RIP et OSPF ; files et jeu Simon.                                               |
+| 2024  | `24-NSIG11BIS` | **Sujet bis** : solitaire bulgare ; adressage et tables RIP ; traces GPS et trails.               |
+| 2025  | `25-NSIJ1G11`  | Courses d’orientation ; soupe de nombres ; radiosondes et inventaire.                             |
+| 2026  | `26-NSIJ1G11`  | Classement des athlètes ; chiffrement de Polybe ; programmation du démineur.                      |
 
 **Groupe 2** :
 
-| Année | Référence     | Zone retenue     | Extrait guidé                                                                   |
-| ----- | ------------- | ---------------- | ------------------------------------------------------------------------------- |
-| 2021  | `21-NSIJ1AN1` | Amérique du Nord | Panier, offre de bienvenue et soldes.                                           |
-| 2022  | `22-NSIJ1AN1` | Amérique du Nord | Palindrome itératif, complémentaire ADN et composition.                         |
-| 2023  | `23-NSIJ1LI1` | Liban            | Pension d’animaux : sélection, jointure et insertion SQL.                       |
-| 2024  | `24-NSIJ1JA1` | Asie / Japon     | Maisons et antennes : objets, couverture et stratégie gloutonne.                |
-| 2025  | `25-NSIJ1JA1` | Asie / Japon     | Traces de boucles, terminaison et limites d’une heuristique textuelle.          |
-| 2026  | `26-NSIJ1JA1` | Asie / Japon     | Matériel de danse : dictionnaires imbriqués, volumes et stock après chargement. |
+| Année | Référence     | Zone retenue     | Exercices du sujet                                                                         |
+| ----- | ------------- | ---------------- | ------------------------------------------------------------------------------------------ |
+| 2021  | `21-NSIJ1AN1` | Amérique du Nord | Parc informatique ; SoC, processus et routage ; promotions ; arbre de compétition ; files. |
+| 2022  | `22-NSIJ1AN1` | Amérique du Nord | Séjours sportifs ; réseau à sept routeurs ; arbre de pays ; palindromes et ADN ; file.     |
+| 2023  | `23-NSIJ1LI1` | Liban            | Palindrome récursif ; pension, données et routage ; notation polonaise inversée.           |
+| 2024  | `24-NSIJ1JA1` | Asie / Japon     | Antennes et stratégie gloutonne ; graphes de dépendances et piles ; base du personnel.     |
+| 2025  | `25-NSIJ1JA1` | Asie / Japon     | Problème de l’arrêt ; compression de Huffman ; gestion du club de judo.                    |
+| 2026  | `26-NSIJ1JA1` | Asie / Japon     | Compagnie de danse et chargement ; détecteur de spam ; simulation du routage RIP.          |
 
 Le groupe 2 comprend plusieurs zones et ne correspond pas au jour 2 d’une épreuve. Le rattachement dépend de la session : le Liban appartient au groupe 2 dans le [tableau officiel de 2023](https://cache.media.education.gouv.fr/file/45/75/0/ensel620_annexe1_1428750.pdf), tandis qu’il figure dans le groupe 1 en 2026. Le Japon reste dans le groupe 2 du [tableau officiel de 2026](https://www.education.gouv.fr/media/230070/download). La fiche indique donc toujours la zone et le code réel du sujet, sans inventer de référence « G2 » commune.
 
-Les fiches indiquent les pages, questions et adaptations effectivement traitées ; la sélection ne couvre pas chaque sujet entier, les deux jours ou toutes les zones de chaque groupe. Le verrou pédagogique de 2025–2026 s’applique aux deux groupes. Les tests d’un exercice récent n’utilisent pas comme données les réponses à trouver dans un autre atelier de la même fiche.
+Chaque sujet est couvert en entier, mais la sélection ne retient qu’un sujet par groupe et par année : elle ne couvre ni les deux jours ni toutes les zones de chaque groupe. Les fiches indiquent les adaptations (dessins transcrits en données, méthodes converties en fonctions testables) ; les questions rédigées disposent d’un brouillon sauvegardé et d’une vérification ciblée, sans notation de la rédaction. Les ateliers des anciens extraits sont réutilisés pour les questions correspondantes, ce qui conserve les réussites déjà enregistrées. Pour 2025 et 2026, le verrou s’applique **exercice par exercice**, dans les deux groupes : la correction d’un exercice officiel s’ouvre quand toutes ses questions sont réussies, et les autres exercices restent verrouillés. Les tests d’une question récente n’utilisent pas comme données les réponses à trouver dans une autre question de la même fiche.
 
-Les autres écrits, de Métropole, abordent la dichotomie (2021), le parenthésage et les piles (2022), SQL et les meubles (2023), les objets et graphes de sites Web (2024), les jointures et agrégations sur les guitares (2025) et le sous-réseau du lycée (2026). Les pratiques portent sur le tri et les votes (sujet 01 de 2023), les arbres et le tri par sélection (sujet 01 de 2024), les voisins entrants et les groupes de chiffres (sujet 01 de 2025) et le codage RLE (sujet 1 de 2026).
+### Métropole
 
-Chaque fiche précise le code du sujet, la session, les questions et pages retenues, les adaptations et le lien direct vers le document du ministère. Les énoncés sont reformulés ; les résolutions sont des propositions pédagogiques d’Atelier NSI, pas des corrigés officiels. La sélection d’extraits ne couvre pas l’intégralité de chaque sujet ni toutes les annales disponibles. Les sujets ne sont pas attribués à la licence des ressources libres de Gilles Lassus.
+La sélection **Métropole** comporte **12 sujets complets : le jour 1 et le jour 2 de la même session pour chaque année de 2021 à 2026**, soit 44 exercices officiels et 428 questions. Accès direct : **http://localhost:4173/#/annales?centre=metropole** en développement ou **http://localhost:4174/#/annales?centre=metropole** pour le build ; rechercher `NSIJ2` n’affiche que les jours 2. Les fiches fonctionnent comme celles des Centres étrangers : un exercice officiel affiché à la fois, toutes ses sous-questions guidées, une résolution expliquée par question et, pour 2025 et 2026, une correction débloquée exercice par exercice.
 
-Le tutoriel présente les données et rappels, puis trois ateliers avec conseils, indices, réponses ou code à tester, résolution expliquée et erreur fréquente. **Pour 2021 à 2024**, les corrections sont consultables pendant le travail et leur consultation marque l’aide apportée. **Pour 2025 et 2026**, toutes les corrections de la fiche restent masquées jusqu’à la réussite des trois ateliers dans l’application : deux pistes restent proposées, mais ni troisième indice résolu, ni modèle, ni explication donnant la réponse. Les tableaux de tests montrent les résultats du programme de l’élève et les réussites/échecs, en masquant la colonne des résultats attendus jusqu’au déblocage. Une tentative, une autoévaluation ou la lecture du sujet ne débloque rien. Les réussites sont reconnues par les vérifications de réponses et les tests Python/SQL existants.
+| Année | Jour 1                                                                                                    | Jour 2                                                                                                           |
+| ----- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 2021  | `21-NSIJ1ME3` : adressage réseau ; dichotomie ; base AirOne ; classes Chambre et Gite ; arbre binaire.    | `21-NSIJ2ME3` : réseau et routage ; Aventuriers du Rail ; base Mendeleïev ; classe Yaourt et pile ; prénoms CSV. |
+| 2022  | `22-NSIJ1ME1` : parenthèses et piles ; base de films ; binaire et routage ; somme d’un arbre ; LaserGame. | `22-NSIJ2ME1` : arbres binaires de recherche ; poussette et pile ; routage ; base musicale ; labyrinthe.         |
+| 2023  | `23-NSIJ1ME1` : magasin de meubles en SQL ; routage d’entreprise ; coloriage d’une carte.                 | `23-NSIJ2ME1` : routage sur ARPANET ; vols spatiaux en SQL ; arbre binaire et files de mots de passe.            |
+| 2024  | `24-NSIJ1ME1` : popularité de sites Web ; routage et croisières ; course de chiens de traîneaux.          | `24-NSIJ2ME1` : collection de CD et sécurité ; chargement glouton ; domaine skiable.                             |
+| 2025  | `25-NSIJ1ME1` : guitares en SQL ; file de priorité ; réseau CaféNet.                                      | `25-NSIJ2ME1` : codage de Shannon-Fano ; ludothèque en SQL ; masque jetable et réseaux.                          |
+| 2026  | `26-NSIJ1ME1` : réseau du lycée ; jeu du Recto-Verso ; plateforme de débat.                               | `26-NSIJ2ME1` : routage ; mise au point d’un taquin ; covoiturage, file et graphe.                               |
 
-Les réponses, programmes, indices, réussites et notes sont sauvegardés avec la terminale, sous des identifiants `annale-…`, et inclus dans l’export/import JSON habituel. Le déblocage acquis reste disponible après rechargement ou import d’une sauvegarde. Après trois réussites, l’élève peut cocher trois critères de relecture ; les règles habituelles de XP s’appliquent. Ces tutoriels restent distincts du décompte des 82 leçons du programme.
+Pour 2021, la session retenue est celle de remplacement (`ME3`), dont les deux jours sont publiés. Les anciens ateliers des extraits du jour 1 sont réutilisés pour les questions correspondantes : les réussites déjà enregistrées sont conservées. Quand le sujet officiel contient une coquille (nom de colonne, indentation, donnée contradictoire), la fiche suit l’intention de l’énoncé et le signale dans « Périmètre et adaptations ». Limites connues : la seule version officielle trouvée du jour 2 de 2023 est la version en caractères agrandis (mêmes questions) ; le lien officiel du jour 2 de 2024 (`education.gouv.fr`) affiche une vérification anti-robot et n’a pas pu être contrôlé automatiquement.
+
+### Banque pratique
+
+Les pratiques portent sur le tri et les votes (sujet 01 de 2023), les arbres et le tri par sélection (sujet 01 de 2024), les voisins entrants et les groupes de chiffres (sujet 01 de 2025) et le codage RLE (sujet 1 de 2026).
+
+Chaque fiche précise le code du sujet, la session, les questions et pages retenues, les adaptations et le lien direct vers le document du ministère. Les énoncés sont reformulés ; les résolutions sont des propositions pédagogiques d’Atelier NSI, pas des corrigés officiels. Pour la banque pratique, les fiches sont des extraits qui ne couvrent pas l’intégralité du sujet ; le catalogue ne couvre pas toutes les annales disponibles. Les sujets ne sont pas attribués à la licence des ressources libres de Gilles Lassus.
+
+Le tutoriel présente les données et rappels, puis ses ateliers (trois pour un extrait, toutes les questions de l’exercice affiché pour un sujet complet) avec conseils, indices, réponses ou code à tester, résolution expliquée et erreur fréquente. **Pour 2021 à 2024**, les corrections sont consultables pendant le travail et leur consultation marque l’aide apportée. **Pour 2025 et 2026**, les corrections restent masquées jusqu’à la réussite des trois ateliers d’un extrait, ou de toutes les questions de l’exercice officiel affiché pour un sujet complet : deux pistes restent proposées, mais ni troisième indice résolu, ni modèle, ni explication donnant la réponse. Les tableaux de tests montrent les résultats du programme de l’élève et les réussites/échecs, en masquant la colonne des résultats attendus jusqu’au déblocage. Une tentative, une autoévaluation ou la lecture du sujet ne débloque rien. Les réussites sont reconnues par les vérifications de réponses et les tests Python/SQL existants.
+
+Les réponses, programmes, indices, réussites et notes sont sauvegardés avec la terminale, sous des identifiants `annale-…`, et inclus dans l’export/import JSON habituel. Le déblocage acquis reste disponible après rechargement ou import d’une sauvegarde. Après la réussite de tous les ateliers ou de toutes les questions de la fiche, l’élève peut cocher trois critères de relecture ; les règles habituelles de XP s’appliquent. Ces tutoriels restent distincts du décompte des 82 leçons du programme.
 
 Les réponses courtes vérifient des résultats ciblés ; la rédaction libre n’est pas notée. Les tests de sortie ne prouvent pas que le code utilise effectivement une méthode imposée : une relecture du raisonnement reste nécessaire. Le verrou est **pédagogique et local** : une modification volontaire des sources ou de la sauvegarde peut le contourner. Les corrigés ne constituent pas un secret protégé par un serveur. Les liens officiels nécessitent Internet et peuvent évoluer. Le RLE s’exerce sur des listes de pixels : la manipulation des fichiers PNG avec Pillow n’est pas incluse.
 
@@ -72,7 +126,7 @@ La dernière commande vérifie aussi toutes les solutions Python et SQL des anna
 
 ## Ouvrir le site
 
-Sur cet ordinateur Windows, double-cliquer sur **lancer.cmd**. Il utilise la version récente de Node fournie par Codex lorsqu’elle est disponible, sans changer l’installation système. Puis ouvrir **http://localhost:4173/**. Si un serveur est déjà ouvert sur ce port, utiliser cette adresse directement. Garder son terminal ouvert pendant l’utilisation ; Ctrl+C l’arrête.
+Sur cet ordinateur Windows, double-cliquer sur **lancer.cmd**. Il utilise la version récente de Node fournie par Codex lorsqu’elle est disponible, sinon le Node du système. Si ce dernier est trop ancien (moins de 22.18), `scripts/start.mjs` cherche une version compatible déjà installée avec **nvm-windows** (dossier `NVM_HOME` ou `%APPDATA%\nvm`), choisit la plus récente et l’annonce dans le terminal, sans changer l’installation système ni la version active de nvm. Puis ouvrir **http://localhost:4173/**. Si un serveur est déjà ouvert sur ce port, utiliser cette adresse directement. Garder son terminal ouvert pendant l’utilisation ; Ctrl+C l’arrête.
 
 Depuis PowerShell, le même lancement se fait avec :
 
@@ -217,7 +271,7 @@ Les messages distinguent une donnée manquante, un détail inutile, un nombre in
 
 ## Progression et données
 
-Un seul espace élève par navigateur, sans compte, serveur applicatif, analytics ni IA. Réponses, explications, code, aides, essais, réussites et états des manipulations restent dans `localStorage`. Les progrès des cours et projets sont séparés de ceux de l’atelier introductif. En cas de stockage indisponible ou plein, le site continue en mémoire et propose l’export.
+Un seul espace élève par navigateur, sans compte, serveur applicatif, analytics ni IA. Réponses, explications, code, aides, essais, réussites, états des manipulations, vidéos vues et notes de visionnage restent dans `localStorage`. YouTube n’est contacté que lorsque l’élève lance une vidéo. Les progrès des cours et projets sont séparés de ceux de l’atelier introductif. En cas de stockage indisponible ou plein, le site continue en mémoire et propose l’export.
 
 L’export JSON UTF-8 au **format 2** contient `formatVersion`, `contentVersion`, `exportedAt` et `progress`. Les sauvegardes historiques au format 1 (`2026-10-chapitre-1`) sont migrées en conservant missions, réponses et prolongements. La clé navigateur historique est conservée. L’import, limité à 5 Mo, valide le fichier, affiche un résumé et demande confirmation avant remplacement ; il ne fusionne pas les parcours. Un fichier invalide ne remplace pas le travail courant. La réinitialisation efface aussi les cours, projets et récompenses. Sur un appareil partagé, exporter avant de réinitialiser ou de fermer le navigateur.
 
@@ -233,14 +287,18 @@ Le site suppose un navigateur récent compatible WebAssembly et une connexion po
 src/content/       Missions, variantes, indices, corrigés et sources
 src/content/courses/ Parcours par niveau et chapitre, capacités officielles et projets
 src/content/annales/ Catalogue des sujets, tutoriels, indices et résolutions
+src/content/annales/complete/  Sujets complets des Centres étrangers
+src/content/annales/metropole/ Sujets complets de Métropole (jours 1 et 2)
 src/content/glossary.js Définitions contextuelles des termes informatiques
+src/content/videos.js   Questions de visionnage par thème et utilitaires vidéo
+src/content/video-list.js Vidéos explicatives vérifiées, par niveau et chapitre
 src/domain/        Validation des exercices et des sauvegardes
 src/domain/annales.js Déblocage des corrigés et filtrage des annales
 src/composables/   État Vue et persistance
 src/components/    Illustrations, activités, éditeur et éléments partagés
-src/components/courses/ Cadre des leçons, laboratoires, définitions, aides et récompenses
+src/components/courses/ Cadre des leçons, laboratoires, définitions, aides, vidéos et récompenses
 src/python/        Worker Pyodide et gestion des exécutions
-src/views/         Parcours, missions, bilan, sauvegarde, sources, défis
+src/views/         Parcours, missions, vidéos, bilan, sauvegarde, sources, défis
 tests/unit/        Contrats des validateurs et de la progression
 tests/e2e/         Scénarios navigateur
 ```

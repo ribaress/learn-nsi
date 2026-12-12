@@ -46,6 +46,14 @@ const finishedCount = (level) =>
         </p>
         <RouterLink to="/programme">Voir les programmes →</RouterLink>
       </div>
+      <RouterLink to="/videos" class="extension-link home-videos-link"
+        ><span class="extension-icon"><AppIcon name="video" :size="25" /></span>
+        <div>
+          <strong>Le thème en vidéo</strong
+          ><span>Pour chaque chapitre, des vidéos et des questions pour regarder activement</span>
+        </div>
+        <AppIcon name="right"
+      /></RouterLink>
       <div class="section-heading">
         <h2>Pour commencer en douceur</h2>
         <span>L’atelier introductif</span>
