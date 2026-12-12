@@ -3,6 +3,7 @@ import copy
 import json
 import math
 import os
+import re
 import sys
 import tempfile
 import traceback
@@ -83,6 +84,19 @@ def python_run():
     return {"results": results}
 
 
+def sql_statements(code, sqlite3):
+    """Découpe un script SQL en instructions, sans couper chaînes, commentaires ni déclencheurs."""
+    statements, current = [], ""
+    for char in code:
+        current += char
+        if char == ";" and sqlite3.complete_statement(current):
+            statements.append(current)
+            current = ""
+    statements.append(current)
+    comments = re.compile(r"--[^\n]*|/\*.*?(\*/|$)", re.S)
+    return [s for s in statements if comments.sub("", s).strip(" \t\r\n;")]
+
+
 def sql_run():
     import sqlite3
     with sqlite3.connect(":memory:") as database:
@@ -92,7 +106,10 @@ def sql_run():
             database.executescript(request["code"])
             cursor = database.execute(request["verifyQuery"])
         else:
-            cursor = database.execute(request["code"])
+            # Plusieurs instructions : les premières modifient, la dernière est lue.
+            *changes, last = sql_statements(request["code"], sqlite3) or [request["code"]]
+            database.executescript("".join(changes))
+            cursor = database.execute(last)
         actual = clean(cursor.fetchall())
         expected = request.get("expected", [])
         columns = [column[0] for column in cursor.description or []]

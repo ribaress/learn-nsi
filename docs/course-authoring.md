@@ -80,6 +80,8 @@ Exercices : champs communs `id,title,kind,prompt,hints` (trois aides spécifique
   `dataFiles?` (données de lecture .txt, .csv ou .json préparées à chaque essai).
 - `sql` : `setup` (script SQL), `starter`, `expected` (tableau de lignes),
   `verifyQuery?` (pour contrôler INSERT/UPDATE/DELETE), `ordered?` (false par défaut).
+  Sans `verifyQuery`, le code peut enchaîner plusieurs instructions : toutes sont
+  exécutées dans l’ordre et seul le résultat de la dernière est comparé à `expected`.
 - `web` : `starter` et `solution` HTML complets, `checks:[{selector,text?,attribute?,value?}]`.
   Chaque contrôle peut contenir `actions:[{selector,value?,click?}]` pour essayer les
   événements avant de vérifier l’état du document. Tester les réactions effectives,
