@@ -64,8 +64,9 @@ function resetFilters() {
       <div>
         <strong>{{ annales.length }} tutoriels · 2021 à 2026</strong>
         <p>
-          Les sujets des Centres étrangers sont travaillés en entier, exercice par exercice.
-          Les autres écrits et pratiques proposent une sélection guidée. Chaque fiche donne accès au sujet officiel.
+          Les sujets des Centres étrangers sont travaillés en entier, exercice par exercice. Les
+          autres écrits et pratiques proposent une sélection guidée. Chaque fiche donne accès au
+          sujet officiel.
         </p>
         <RouterLink
           :to="{ path: '/annales', query: { centre: 'centres-etrangers' } }"
@@ -77,7 +78,8 @@ function resetFilters() {
         <strong>2025 et 2026 : à toi de résoudre</strong>
         <p>
           Deux pistes restent disponibles. Pour un sujet complet, le corrigé d’un exercice s’ouvre
-          après toutes ses questions réussies. Pour une fiche de trois ateliers, il s’ouvre après les trois réussites.
+          après toutes ses questions réussies. Pour une fiche de trois ateliers, il s’ouvre après
+          les trois réussites.
         </p>
       </div>
     </section>
@@ -150,7 +152,9 @@ function resetFilters() {
         <p class="annale-access small">
           {{
             annale.year >= 2025
-              ? annale.coverage === 'complete' ? 'Corrigés débloqués exercice par exercice après réussite' : 'Corrigé après les trois ateliers réussis'
+              ? annale.coverage === 'complete'
+                ? 'Corrigés débloqués exercice par exercice après réussite'
+                : 'Corrigé après les trois ateliers réussis'
               : 'Résolution consultable pendant le travail'
           }}
         </p>

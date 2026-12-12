@@ -1,4 +1,23 @@
 import { test, expect } from '@playwright/test';
+import { loadAnnale } from '../../src/content/annales/catalog.js';
+
+// Les sujets complets des Centres étrangers affichent un exercice officiel à la fois ;
+// la réussite de toutes ses questions débloque seulement la correction de cet exercice.
+async function officialExercise(id, sectionId = 'e1') {
+  const annale = await loadAnnale(id);
+  return annale.sections.find((section) => section.id === sectionId).exercises;
+}
+
+async function solve(exercise, question) {
+  if (question.kind === 'answer') {
+    await exercise.getByLabel('Ta réponse', { exact: true }).fill(question.answer);
+    await exercise.getByRole('button', { name: 'Vérifier ma réponse' }).click();
+  } else {
+    await exercise.locator('.python-editor textarea').fill(question.solution);
+    await exercise.getByRole('button', { name: 'Exécuter les tests', exact: true }).click();
+  }
+  await expect(exercise.locator('.course-status.done')).toBeVisible({ timeout: 20000 });
+}
 
 test('filtrer les annales et ouvrir une référence officielle', async ({ page }) => {
   await page.goto('/#/annales');
@@ -31,12 +50,16 @@ test('les Centres étrangers sont accessibles par lien direct, année et recherc
   await expect(page.locator('.annale-card')).toHaveCount(6);
   await page.getByRole('combobox', { name: 'Année', exact: true }).selectOption('2026');
   await expect(page.locator('.annale-card')).toHaveCount(1);
-  await page
-    .getByRole('link', { name: 'Calculer les points et classer les athlètes', exact: true })
-    .click();
+  await expect(page.locator('.annale-card')).toContainText(
+    'Corrigés débloqués exercice par exercice après réussite'
+  );
+  await page.getByRole('link', { name: 'Sujet complet · 26-NSIJ1G11', exact: true }).click();
   await expect(
     page.getByText('26-NSIJ1G11 · Centres étrangers · groupe 1 · jour 1', { exact: true })
   ).toBeVisible();
+  await expect(
+    page.getByRole('navigation', { name: 'Exercices du sujet' }).getByRole('button')
+  ).toHaveCount(3);
   await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
   await expect(page.locator('.exercise-solution')).toHaveCount(0);
   await page.goto('/#/annales');
@@ -61,65 +84,76 @@ test('groupe 2 : lien direct, filtres combinés et retour aux autres centres', a
   await expect(page.locator('.annale-card')).toHaveCount(1);
 });
 
-test('groupe 2 en 2025 : déblocage après trois réussites et persistance', async ({ page }) => {
+test('groupe 2 en 2025 : un exercice entièrement réussi débloque sa seule correction, avec persistance', async ({
+  page
+}) => {
+  test.setTimeout(120000);
+  const questions = await officialExercise('annale-2025-groupe2-terminaison');
+  const heuristic = questions.findIndex((question) => question.officialQuestion === '6');
   await page.goto('/#/annales/annale-2025-groupe2-terminaison');
   const exercises = page.locator('.course-exercise');
-  await expect(exercises).toHaveCount(3);
+  await expect(exercises).toHaveCount(questions.length);
   await expect(page.locator('.exercise-solution')).toHaveCount(0);
   await exercises
-    .nth(2)
+    .nth(heuristic)
     .locator('.python-editor textarea')
     .fill('def arret_essai2(programme):\n    return True');
-  await exercises.nth(2).getByRole('button', { name: 'Exécuter les tests', exact: true }).click();
-  await expect(exercises.nth(2).locator('.python-results')).toBeVisible();
+  await exercises
+    .nth(heuristic)
+    .getByRole('button', { name: 'Exécuter les tests', exact: true })
+    .click();
+  await expect(exercises.nth(heuristic).locator('.python-results')).toBeVisible();
   await expect(page.getByRole('columnheader', { name: 'Attendu', exact: true })).toHaveCount(0);
   await expect(page.locator('.annale-resolution')).toHaveCount(0);
-  for (const [index, value] of ['[0,20]', '[true,false,true,false]'].entries()) {
-    await exercises.nth(index).getByLabel('Ta réponse', { exact: true }).fill(value);
-    await exercises.nth(index).getByRole('button', { name: 'Vérifier ma réponse' }).click();
-    await expect(page.locator('.exercise-solution')).toHaveCount(0);
+  for (const [index, question] of questions.entries()) {
+    if (index === heuristic) continue;
+    await solve(exercises.nth(index), question);
   }
-  await exercises
-    .nth(2)
-    .locator('.python-editor textarea')
-    .fill("def arret_essai2(programme):\n    return 'while' not in programme");
-  await exercises.nth(2).getByRole('button', { name: 'Exécuter les tests', exact: true }).click();
+  await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
+  await expect(page.locator('.exercise-solution')).toHaveCount(0);
+  await solve(exercises.nth(heuristic), questions[heuristic]);
   await expect(page.getByText('Corrigé débloqué', { exact: true })).toBeVisible();
-  await expect(page.locator('.exercise-solution')).toHaveCount(3);
+  await expect(page.locator('.exercise-solution')).toHaveCount(questions.length);
   await page.reload();
   await expect(page.getByText('Corrigé débloqué', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /Exercice 2 — Compression de Huffman/ }).click();
+  await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
+  await expect(page.locator('.exercise-solution')).toHaveCount(0);
 });
 
 test('Centres étrangers 2026 : les essais de tri ne révèlent pas le score à trouver et les réussites débloquent le corrigé', async ({
   page
 }) => {
+  test.setTimeout(120000);
+  const questions = await officialExercise('annale-2026-centres-etrangers-athletes');
+  const position = (number) =>
+    questions.findIndex((question) => question.officialQuestion === number);
   await page.goto('/#/annales/annale-2026-centres-etrangers-athletes');
   const exercises = page.locator('.course-exercise');
-  await expect(exercises).toHaveCount(3);
-  await exercises
-    .nth(2)
-    .locator('.python-editor textarea')
-    .fill('def tester_classement(l):\n    return []');
-  await exercises.nth(2).getByRole('button', { name: 'Exécuter les tests', exact: true }).click();
-  await expect(exercises.nth(2).locator('.python-results')).toBeVisible();
-  await expect(exercises.nth(2).locator('.python-results')).not.toContainText('454');
-  await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
-  await expect(page.locator('.exercise-solution')).toHaveCount(0);
-  await exercises.nth(0).getByLabel('Ta réponse', { exact: true }).fill('454');
-  await exercises.nth(0).getByRole('button', { name: 'Vérifier ma réponse' }).click();
-  const codes = [
-    "def nb_points(epreuve,valeur):\n    if epreuve == '100m': return (20-valeur)*10\n    if epreuve == 'longueur': return valeur*20\n    if epreuve == 'poids': return valeur*10\n    return 500-valeur",
-    "def classer(l):\n    for i in range(len(l)):\n        meilleur = max(range(i,len(l)), key=lambda j: l[j]['score'])\n        l[i],l[meilleur] = l[meilleur],l[i]\n\ndef tester_classement(l):\n    classer(l)\n    return [a['nom'] for a in l]"
+  await expect(exercises).toHaveCount(questions.length);
+  const attempts = [
+    ['2', 'def nb_points(epreuve, valeur):\n    return 0'],
+    ['4', 'def classer(l):\n    return []']
   ];
-  for (const [index, code] of codes.entries()) {
-    const exercise = exercises.nth(index + 1);
+  for (const [number, code] of attempts) {
+    const exercise = exercises.nth(position(number));
     await exercise.locator('.python-editor textarea').fill(code);
     await exercise.getByRole('button', { name: 'Exécuter les tests', exact: true }).click();
-    await expect(exercise.locator('.course-status.done')).toBeVisible();
-    if (index === 0) await expect(page.locator('.exercise-solution')).toHaveCount(0);
+    await expect(exercise.locator('.python-results')).toBeVisible();
+    await expect(exercise.locator('.python-results')).not.toContainText('454');
   }
+  await expect(page.getByRole('columnheader', { name: 'Attendu', exact: true })).toHaveCount(0);
+  await expect(page.getByText('Corrigé verrouillé', { exact: true })).toBeVisible();
+  await expect(page.locator('.exercise-solution')).toHaveCount(0);
+  const last = questions.length - 1;
+  for (const [index, question] of questions.entries()) {
+    if (index === last) continue;
+    await solve(exercises.nth(index), question);
+  }
+  await expect(page.locator('.exercise-solution')).toHaveCount(0);
+  await solve(exercises.nth(last), questions[last]);
   await expect(page.getByText('Corrigé débloqué', { exact: true })).toBeVisible();
-  await expect(page.locator('.exercise-solution')).toHaveCount(3);
+  await expect(page.locator('.exercise-solution')).toHaveCount(questions.length);
   await page.reload();
   await expect(page.getByText('Corrigé débloqué', { exact: true })).toBeVisible();
 });

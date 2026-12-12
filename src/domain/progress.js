@@ -274,7 +274,7 @@ export function courseLessonComplete(entry, exerciseIds) {
     (exerciseIds.length === 3 ||
       (entry.requiredExerciseIds?.length > 0 &&
         exerciseIds.length === entry.requiredExerciseIds.length &&
-        exerciseIds.every(id => entry.requiredExerciseIds.includes(id)))) &&
+        exerciseIds.every((id) => entry.requiredExerciseIds.includes(id)))) &&
     exerciseIds.every((id) =>
       ['autonome', 'accompagne'].includes(entry.exercises?.[id]?.success)
     ) &&
@@ -314,10 +314,14 @@ function validCourses(courses) {
         return false;
       if (lesson.discoveryAnswer !== undefined && typeof lesson.discoveryAnswer !== 'string')
         return false;
-      if (lesson.requiredExerciseIds !== undefined &&
-        (!Array.isArray(lesson.requiredExerciseIds) || !lesson.requiredExerciseIds.length ||
+      if (
+        lesson.requiredExerciseIds !== undefined &&
+        (!Array.isArray(lesson.requiredExerciseIds) ||
+          !lesson.requiredExerciseIds.length ||
           new Set(lesson.requiredExerciseIds).size !== lesson.requiredExerciseIds.length ||
-          !lesson.requiredExerciseIds.every(slug))) return false;
+          !lesson.requiredExerciseIds.every(slug))
+      )
+        return false;
       if (
         lesson.readingChecks !== undefined &&
         (!plain(lesson.readingChecks) ||

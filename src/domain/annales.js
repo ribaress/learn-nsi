@@ -9,7 +9,7 @@ export function annaleSolved(tutorial, entry) {
 
 export function correctionAvailable(tutorial, entry, sectionId) {
   if (sectionId) {
-    const section = tutorial.sections?.find(item => item.id === sectionId);
+    const section = tutorial.sections?.find((item) => item.id === sectionId);
     return Boolean(section && (tutorial.year < 2025 || annaleSolved(section, entry)));
   }
   return tutorial.year < 2025 || annaleSolved(tutorial, entry);

@@ -18,52 +18,52 @@ Les cinq projets sont un reportage numérique responsable en SNT, un tableau de 
 
 ## Les annales guidées
 
-La rubrique **Annales guidées**, dans la navigation et depuis la terminale, propose **22 tutoriels et 66 ateliers supplémentaires**, sur une sélection de sujets officiels de **2021 à 2026**. Elle est accessible à **http://localhost:4173/#/annales** en développement, ou **http://localhost:4174/#/annales** dans l’aperçu du build. Des filtres permettent de choisir le centre, le groupe des Centres étrangers, l’année, le format écrit/pratique et le thème ou la référence. La recherche reconnaît aussi le nom de la session et la zone, avec ou sans accents.
+La rubrique **Annales guidées**, dans la navigation et depuis la terminale, propose **22 tutoriels** : **12 sujets complets des Centres étrangers** (44 exercices officiels, 373 questions et sous-questions) et **10 extraits guidés** de Métropole et de la banque pratique (30 ateliers), sur une sélection de sujets officiels de **2021 à 2026**. Elle est accessible à **http://localhost:4173/#/annales** en développement, ou **http://localhost:4174/#/annales** dans l’aperçu du build. Des filtres permettent de choisir le centre, le groupe des Centres étrangers, l’année, le format écrit/pratique et le thème ou la référence. La recherche reconnaît aussi le nom de la session et la zone, avec ou sans accents.
 
 ### Centres étrangers
 
-La sélection **Centres étrangers** comporte **12 tutoriels, un par groupe et par année de 2021 à 2026**, soit **36 ateliers**. Accès direct : **http://localhost:4173/#/annales?centre=centres-etrangers** en développement ou **http://localhost:4174/#/annales?centre=centres-etrangers** pour le build. Les deux groupes sont affichés par défaut. Les filtres Centre et Groupe sont conservés dans l’adresse et se combinent avec l’année et la recherche. Ajouter `&groupe=1` ou `&groupe=2` au lien sélectionne un groupe directement. Changer de centre efface le filtre de groupe. Les tutoriels Métropole restent disponibles. La banque pratique est nationale : elle est distincte des centres d’examen de l’écrit et possède sa propre option dans le filtre.
+La sélection **Centres étrangers** comporte **12 sujets, un par groupe et par année de 2021 à 2026**, traités **en entier** : tous les exercices et toutes leurs sous-questions, soit 44 exercices officiels et 373 questions. Dans le catalogue, chaque carte s’intitule « Sujet complet · » suivi de la référence. La fiche affiche un exercice officiel à la fois ; des boutons permettent de passer de l’un à l’autre dans l’ordre choisi, avec le nombre de questions réussies. Accès direct : **http://localhost:4173/#/annales?centre=centres-etrangers** en développement ou **http://localhost:4174/#/annales?centre=centres-etrangers** pour le build. Les deux groupes sont affichés par défaut. Les filtres Centre et Groupe sont conservés dans l’adresse et se combinent avec l’année et la recherche. Ajouter `&groupe=1` ou `&groupe=2` au lien sélectionne un groupe directement. Changer de centre efface le filtre de groupe. Les tutoriels Métropole restent disponibles. La banque pratique est nationale : elle est distincte des centres d’examen de l’écrit et possède sa propre option dans le filtre.
 
 **Groupe 1** :
 
-| Année | Référence      | Extrait guidé                                                                                 |
-| ----- | -------------- | --------------------------------------------------------------------------------------------- |
-| 2021  | `21-NSIJ1G11`  | Arbres binaires de recherche : insertion, bornes et parcours infixe.                          |
-| 2022  | `22-NSIJ1G11`  | Jours, mois, modulo et calcul du lendemain, sans années bissextiles.                          |
-| 2023  | `23-NSIJ1G11`  | Catalogue de podcasts : sélection SQL, suppression d’un doublon et correction d’un animateur. |
-| 2024  | `24-NSIG11BIS` | **Sujet bis** : solitaire bulgare, état suivant, stabilité et cycles.                         |
-| 2025  | `25-NSIJ1G11`  | Radiosondes : horodatages, limites d’altitude et numéros de série uniques.                    |
-| 2026  | `26-NSIJ1G11`  | Athlètes : conversion des performances en points et tri par score décroissant.                |
+| Année | Référence      | Exercices du sujet                                                                                |
+| ----- | -------------- | ------------------------------------------------------------------------------------------------- |
+| 2021  | `21-NSIJ1G11`  | Code de César ; flotte de vélos ; arbre binaire de recherche ; adressage IPv4 ; piles.            |
+| 2022  | `22-NSIJ1G11`  | Calendrier ; panier automatique ; dossiers et fichiers ; base météorologique ; SoC et protocoles. |
+| 2023  | `23-NSIJ1G11`  | Podcasts et SQL ; RIP et OSPF ; files et jeu Simon.                                               |
+| 2024  | `24-NSIG11BIS` | **Sujet bis** : solitaire bulgare ; adressage et tables RIP ; traces GPS et trails.               |
+| 2025  | `25-NSIJ1G11`  | Courses d’orientation ; soupe de nombres ; radiosondes et inventaire.                             |
+| 2026  | `26-NSIJ1G11`  | Classement des athlètes ; chiffrement de Polybe ; programmation du démineur.                      |
 
 **Groupe 2** :
 
-| Année | Référence     | Zone retenue     | Extrait guidé                                                                   |
-| ----- | ------------- | ---------------- | ------------------------------------------------------------------------------- |
-| 2021  | `21-NSIJ1AN1` | Amérique du Nord | Panier, offre de bienvenue et soldes.                                           |
-| 2022  | `22-NSIJ1AN1` | Amérique du Nord | Palindrome itératif, complémentaire ADN et composition.                         |
-| 2023  | `23-NSIJ1LI1` | Liban            | Pension d’animaux : sélection, jointure et insertion SQL.                       |
-| 2024  | `24-NSIJ1JA1` | Asie / Japon     | Maisons et antennes : objets, couverture et stratégie gloutonne.                |
-| 2025  | `25-NSIJ1JA1` | Asie / Japon     | Traces de boucles, terminaison et limites d’une heuristique textuelle.          |
-| 2026  | `26-NSIJ1JA1` | Asie / Japon     | Matériel de danse : dictionnaires imbriqués, volumes et stock après chargement. |
+| Année | Référence     | Zone retenue     | Exercices du sujet                                                                         |
+| ----- | ------------- | ---------------- | ------------------------------------------------------------------------------------------ |
+| 2021  | `21-NSIJ1AN1` | Amérique du Nord | Parc informatique ; SoC, processus et routage ; promotions ; arbre de compétition ; files. |
+| 2022  | `22-NSIJ1AN1` | Amérique du Nord | Séjours sportifs ; réseau à sept routeurs ; arbre de pays ; palindromes et ADN ; file.     |
+| 2023  | `23-NSIJ1LI1` | Liban            | Palindrome récursif ; pension, données et routage ; notation polonaise inversée.           |
+| 2024  | `24-NSIJ1JA1` | Asie / Japon     | Antennes et stratégie gloutonne ; graphes de dépendances et piles ; base du personnel.     |
+| 2025  | `25-NSIJ1JA1` | Asie / Japon     | Problème de l’arrêt ; compression de Huffman ; gestion du club de judo.                    |
+| 2026  | `26-NSIJ1JA1` | Asie / Japon     | Compagnie de danse et chargement ; détecteur de spam ; simulation du routage RIP.          |
 
 Le groupe 2 comprend plusieurs zones et ne correspond pas au jour 2 d’une épreuve. Le rattachement dépend de la session : le Liban appartient au groupe 2 dans le [tableau officiel de 2023](https://cache.media.education.gouv.fr/file/45/75/0/ensel620_annexe1_1428750.pdf), tandis qu’il figure dans le groupe 1 en 2026. Le Japon reste dans le groupe 2 du [tableau officiel de 2026](https://www.education.gouv.fr/media/230070/download). La fiche indique donc toujours la zone et le code réel du sujet, sans inventer de référence « G2 » commune.
 
-Les fiches indiquent les pages, questions et adaptations effectivement traitées ; la sélection ne couvre pas chaque sujet entier, les deux jours ou toutes les zones de chaque groupe. Le verrou pédagogique de 2025–2026 s’applique aux deux groupes. Les tests d’un exercice récent n’utilisent pas comme données les réponses à trouver dans un autre atelier de la même fiche.
+Chaque sujet est couvert en entier, mais la sélection ne retient qu’un sujet par groupe et par année : elle ne couvre ni les deux jours ni toutes les zones de chaque groupe. Les fiches indiquent les adaptations (dessins transcrits en données, méthodes converties en fonctions testables) ; les questions rédigées disposent d’un brouillon sauvegardé et d’une vérification ciblée, sans notation de la rédaction. Les ateliers des anciens extraits sont réutilisés pour les questions correspondantes, ce qui conserve les réussites déjà enregistrées. Pour 2025 et 2026, le verrou s’applique **exercice par exercice**, dans les deux groupes : la correction d’un exercice officiel s’ouvre quand toutes ses questions sont réussies, et les autres exercices restent verrouillés. Les tests d’une question récente n’utilisent pas comme données les réponses à trouver dans une autre question de la même fiche.
 
 Les autres écrits, de Métropole, abordent la dichotomie (2021), le parenthésage et les piles (2022), SQL et les meubles (2023), les objets et graphes de sites Web (2024), les jointures et agrégations sur les guitares (2025) et le sous-réseau du lycée (2026). Les pratiques portent sur le tri et les votes (sujet 01 de 2023), les arbres et le tri par sélection (sujet 01 de 2024), les voisins entrants et les groupes de chiffres (sujet 01 de 2025) et le codage RLE (sujet 1 de 2026).
 
-Chaque fiche précise le code du sujet, la session, les questions et pages retenues, les adaptations et le lien direct vers le document du ministère. Les énoncés sont reformulés ; les résolutions sont des propositions pédagogiques d’Atelier NSI, pas des corrigés officiels. La sélection d’extraits ne couvre pas l’intégralité de chaque sujet ni toutes les annales disponibles. Les sujets ne sont pas attribués à la licence des ressources libres de Gilles Lassus.
+Chaque fiche précise le code du sujet, la session, les questions et pages retenues, les adaptations et le lien direct vers le document du ministère. Les énoncés sont reformulés ; les résolutions sont des propositions pédagogiques d’Atelier NSI, pas des corrigés officiels. Hors Centres étrangers, les fiches sont des extraits qui ne couvrent pas l’intégralité du sujet ; le catalogue ne couvre pas toutes les annales disponibles. Les sujets ne sont pas attribués à la licence des ressources libres de Gilles Lassus.
 
-Le tutoriel présente les données et rappels, puis trois ateliers avec conseils, indices, réponses ou code à tester, résolution expliquée et erreur fréquente. **Pour 2021 à 2024**, les corrections sont consultables pendant le travail et leur consultation marque l’aide apportée. **Pour 2025 et 2026**, toutes les corrections de la fiche restent masquées jusqu’à la réussite des trois ateliers dans l’application : deux pistes restent proposées, mais ni troisième indice résolu, ni modèle, ni explication donnant la réponse. Les tableaux de tests montrent les résultats du programme de l’élève et les réussites/échecs, en masquant la colonne des résultats attendus jusqu’au déblocage. Une tentative, une autoévaluation ou la lecture du sujet ne débloque rien. Les réussites sont reconnues par les vérifications de réponses et les tests Python/SQL existants.
+Le tutoriel présente les données et rappels, puis ses ateliers (trois pour un extrait, toutes les questions de l’exercice affiché pour un sujet complet) avec conseils, indices, réponses ou code à tester, résolution expliquée et erreur fréquente. **Pour 2021 à 2024**, les corrections sont consultables pendant le travail et leur consultation marque l’aide apportée. **Pour 2025 et 2026**, les corrections restent masquées jusqu’à la réussite des trois ateliers d’un extrait, ou de toutes les questions de l’exercice officiel affiché pour un sujet complet : deux pistes restent proposées, mais ni troisième indice résolu, ni modèle, ni explication donnant la réponse. Les tableaux de tests montrent les résultats du programme de l’élève et les réussites/échecs, en masquant la colonne des résultats attendus jusqu’au déblocage. Une tentative, une autoévaluation ou la lecture du sujet ne débloque rien. Les réussites sont reconnues par les vérifications de réponses et les tests Python/SQL existants.
 
-Les réponses, programmes, indices, réussites et notes sont sauvegardés avec la terminale, sous des identifiants `annale-…`, et inclus dans l’export/import JSON habituel. Le déblocage acquis reste disponible après rechargement ou import d’une sauvegarde. Après trois réussites, l’élève peut cocher trois critères de relecture ; les règles habituelles de XP s’appliquent. Ces tutoriels restent distincts du décompte des 82 leçons du programme.
+Les réponses, programmes, indices, réussites et notes sont sauvegardés avec la terminale, sous des identifiants `annale-…`, et inclus dans l’export/import JSON habituel. Le déblocage acquis reste disponible après rechargement ou import d’une sauvegarde. Après la réussite de tous les ateliers ou de toutes les questions de la fiche, l’élève peut cocher trois critères de relecture ; les règles habituelles de XP s’appliquent. Ces tutoriels restent distincts du décompte des 82 leçons du programme.
 
 Les réponses courtes vérifient des résultats ciblés ; la rédaction libre n’est pas notée. Les tests de sortie ne prouvent pas que le code utilise effectivement une méthode imposée : une relecture du raisonnement reste nécessaire. Le verrou est **pédagogique et local** : une modification volontaire des sources ou de la sauvegarde peut le contourner. Les corrigés ne constituent pas un secret protégé par un serveur. Les liens officiels nécessitent Internet et peuvent évoluer. Le RLE s’exerce sur des listes de pixels : la manipulation des fichiers PNG avec Pillow n’est pas incluse.
 
 Pour vérifier cette rubrique :
 
 ```sh
-npm test -- tests/unit/annales.test.js
+npm test -- tests/unit/annales.test.js tests/unit/annales-complete.test.js
 npm run test:e2e -- annales.spec.js
 npm run test:solutions
 ```

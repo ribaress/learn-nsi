@@ -142,14 +142,19 @@ export const annales = [
 ]
   .map((item) => ({ ...item, centre: item.format === 'pratique' ? 'national' : 'metropole' }))
   .concat(foreignAnnales, foreignGroup2Annales)
-  .map(item => item.centre === 'centres-etrangers' ? {
-    ...item,
-    title: `Sujet complet · ${item.reference}`,
-    scope: 'Tous les exercices du sujet et toutes leurs sous-questions, avec guidage, vérifications et résolutions.',
-    duration: 210,
-    coverage: 'complete',
-    sourceIndexUrl: 'https://pixees.fr/informatiquelycee/term/'
-  } : item)
+  .map((item) =>
+    item.centre === 'centres-etrangers'
+      ? {
+          ...item,
+          title: `Sujet complet · ${item.reference}`,
+          scope:
+            'Tous les exercices du sujet et toutes leurs sous-questions, avec guidage, vérifications et résolutions.',
+          duration: 210,
+          coverage: 'complete',
+          sourceIndexUrl: 'https://pixees.fr/informatiquelycee/term/'
+        }
+      : item
+  )
   .sort((a, b) => a.year - b.year);
 
 export async function loadAnnale(id) {
