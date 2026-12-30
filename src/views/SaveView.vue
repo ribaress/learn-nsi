@@ -2,13 +2,16 @@
 import { ref, computed, nextTick } from 'vue';
 import AppIcon from '../components/AppIcon.vue';
 import { useProgress } from '../composables/useProgress.js';
-import { createExport, parseExport } from '../domain/progress.js';
-const { progress, replace, reset, completed, storage } = useProgress();
+import { createExport, parseExport, repairExport } from '../domain/progress.js';
+const { progress, replace, reset, completed, storage, recoveryText, discardRecovery } =
+  useProgress();
 const message = ref(''),
   error = ref(''),
   pending = ref(null),
+  ignored = ref(0),
   dialog = ref(null),
-  resetDialog = ref(null);
+  resetDialog = ref(null),
+  discardDialog = ref(null);
 const pendingCount = computed(() => Object.keys(pending.value?.progress.missions || {}).length);
 const pendingLessons = computed(() =>
   Object.values(pending.value?.progress.courses || {}).reduce(
@@ -16,16 +19,26 @@ const pendingLessons = computed(() =>
     0
   )
 );
-function download() {
-  const blob = new Blob([JSON.stringify(createExport(progress), null, 2)], {
-      type: 'application/json;charset=utf-8'
-    }),
+function saveFile(text, name) {
+  const blob = new Blob([text], { type: 'application/json;charset=utf-8' }),
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = `atelier-nsi-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `${name}-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function downloadCopy() {
+  saveFile(recoveryText() || '', 'atelier-nsi-copie');
+  message.value = 'La copie de ton ancienne sauvegarde a été préparée.';
+}
+function confirmDiscard() {
+  discardRecovery();
+  discardDialog.value.close();
+  message.value = 'La copie a été supprimée. Ta progression actuelle est conservée.';
+}
+function download() {
+  saveFile(JSON.stringify(createExport(progress), null, 2), 'atelier-nsi');
   message.value =
     'Ton fichier de sauvegarde a été préparé. Conserve-le pour reprendre sur un autre appareil.';
 }
@@ -39,7 +52,16 @@ async function importFile(event) {
       throw new Error(
         'Ce fichier est trop volumineux. Choisis une sauvegarde Atelier NSI de moins de 5 Mo.'
       );
-    pending.value = parseExport(await file.text());
+    const text = await file.text();
+    ignored.value = 0;
+    try {
+      pending.value = parseExport(text);
+    } catch (e) {
+      const repaired = repairExport(text);
+      if (!repaired) throw e;
+      ignored.value = repaired.dropped;
+      pending.value = repaired.data;
+    }
     await nextTick();
     dialog.value.showModal();
   } catch (e) {
@@ -84,6 +106,18 @@ function confirmReset() {
           }}
           {{ completed }} / 6 missions terminées.
         </p>
+      </div>
+    </section>
+    <section v-if="storage.recovery" class="recovery-panel panel">
+      <h2>Une copie de ton ancienne sauvegarde</h2>
+      <p>
+        Une partie de cette sauvegarde n’a pas pu être relue. L’original est gardé ici, sans
+        modification. Télécharge-le pour le montrer à ton enseignant, puis supprime-le si ta
+        progression actuelle est complète.
+      </p>
+      <div class="recovery-actions">
+        <button class="button secondary" @click="downloadCopy">Télécharger la copie</button
+        ><button class="text-link" @click="discardDialog.showModal()">Supprimer la copie</button>
       </div>
     </section>
     <div class="save-options">
@@ -155,6 +189,11 @@ function confirmReset() {
             : 'non précisée'
         }}. Les données sont compatibles avec les parcours actuels.
       </p>
+      <p v-if="ignored" class="feedback try-again">
+        {{ ignored }}
+        {{ ignored > 1 ? 'éléments illisibles seront ignorés' : 'élément illisible sera ignoré' }}
+        dans ce fichier. Le reste sera repris.
+      </p>
       <p>
         La progression actuelle sera remplacée. Tu peux annuler et l’exporter avant de continuer.
       </p>
@@ -168,6 +207,14 @@ function confirmReset() {
         >
           Annuler</button
         ><button class="button primary" @click="confirmImport">Remplacer et reprendre</button>
+      </div>
+    </dialog>
+    <dialog ref="discardDialog" class="confirm-dialog">
+      <h2>Supprimer cette copie ?</h2>
+      <p>Elle ne pourra plus être récupérée. Ta progression actuelle n’est pas concernée.</p>
+      <div class="dialog-actions">
+        <button class="button secondary" @click="discardDialog.close()">Garder la copie</button
+        ><button class="button primary" @click="confirmDiscard">Supprimer définitivement</button>
       </div>
     </dialog>
     <dialog ref="resetDialog" class="confirm-dialog">

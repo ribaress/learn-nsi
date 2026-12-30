@@ -8,7 +8,7 @@
   --accent: #7160d8;
   --accent-dark: #5948bd;
   --ink: #282541;
-  --muted: #77738c;
+  --muted: #6a667e;
   --line: #e9e8f1;
   --surface: #fff;
   --lavender: #eeebfb;
@@ -293,6 +293,25 @@ main {
 }
 .storage-warning a {
   text-decoration: underline;
+  white-space: nowrap;
+}
+.recovery-panel {
+  padding: 25px;
+  margin-bottom: 23px;
+}
+.recovery-panel h2 {
+  font-size: 18px;
+}
+.recovery-panel p {
+  font-size: 13px;
+  color: #71647f;
+  margin: 10px 0 18px;
+}
+.recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
 }
 .panel {
   background: white;
@@ -515,7 +534,7 @@ main {
 }
 .mint {
   background: var(--mint);
-  color: #2f7e6d;
+  color: #28705f;
 }
 .peach {
   background: var(--peach);
@@ -531,7 +550,7 @@ main {
 }
 .lilac {
   background: var(--lilac);
-  color: #8c60af;
+  color: #794f9b;
 }
 .mission-time {
   display: flex;
@@ -1772,7 +1791,7 @@ table code {
     12px/1.9 Consolas,
     monospace;
   text-align: right;
-  color: #736982;
+  color: #9c92ad;
   padding: 16px 7px 16px 0;
   user-select: none;
 }

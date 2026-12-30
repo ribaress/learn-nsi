@@ -144,7 +144,7 @@ npm run dev
 
 La version Node 14 initialement installée sur cette machine est trop ancienne. Avec un nouveau Node installé, rouvrir le terminal avant de lancer npm.
 
-Le serveur de développement écoute aussi sur le réseau local. Pour essayer sur un téléphone connecté au même réseau, utiliser l’adresse « Network » affichée par Vite, avec le port 4173. L’accès dépend des règles réseau et du pare-feu de l’ordinateur.
+Le serveur de développement écoute aussi sur le réseau local : ne le lancer que sur un réseau de confiance, et garder Vite à jour (`npm audit`, puis `npm audit fix` pour les correctifs compatibles). Pour essayer sur un téléphone connecté au même réseau, utiliser l’adresse « Network » affichée par Vite, avec le port 4173. L’accès dépend des règles réseau et du pare-feu de l’ordinateur.
 
 ## Vérifier et compiler
 
@@ -273,9 +273,13 @@ Les messages distinguent une donnée manquante, un détail inutile, un nombre in
 
 Un seul espace élève par navigateur, sans compte, serveur applicatif, analytics ni IA. Réponses, explications, code, aides, essais, réussites, états des manipulations, vidéos vues et notes de visionnage restent dans `localStorage`. YouTube n’est contacté que lorsque l’élève lance une vidéo. Les progrès des cours et projets sont séparés de ceux de l’atelier introductif. En cas de stockage indisponible ou plein, le site continue en mémoire et propose l’export.
 
-L’export JSON UTF-8 au **format 2** contient `formatVersion`, `contentVersion`, `exportedAt` et `progress`. Les sauvegardes historiques au format 1 (`2026-10-chapitre-1`) sont migrées en conservant missions, réponses et prolongements. La clé navigateur historique est conservée. L’import, limité à 5 Mo, valide le fichier, affiche un résumé et demande confirmation avant remplacement ; il ne fusionne pas les parcours. Un fichier invalide ne remplace pas le travail courant. La réinitialisation efface aussi les cours, projets et récompenses. Sur un appareil partagé, exporter avant de réinitialiser ou de fermer le navigateur.
+**Une sauvegarde reste toujours relisible.** Avant chaque écriture, les nombres sont ramenés entre −100 000 et 100 000 et les textes à 100 000 caractères ; un message prévient l’élève si un texte est raccourci. Si une sauvegarde est malgré tout abîmée, le site écarte seulement les éléments incorrects et récupère le reste. L’original est d’abord mis de côté sous la clé `atelier-nsi.progress.v1.recuperation` : la page **Ma sauvegarde** permet de le télécharger, puis de le supprimer. S’il n’y a plus de place pour cette copie, la sauvegarde d’origine n’est pas modifiée.
 
-Le rangement manuel et le curseur de la trace sont inclus dans la sauvegarde. Ces champs sont facultatifs : les fichiers créés avant ces améliorations restent compatibles. Les affectations impossibles, les boîtes surchargées et les curseurs de forme incorrecte sont refusés lors de l’import.
+**Plusieurs onglets.** Les onglets du même navigateur se synchronisent : chaque changement enregistré dans l’un est repris par les autres. Deux onglets ouverts sur la même leçon affichent donc la même étape et le même code.
+
+L’export JSON UTF-8 au **format 2** contient `formatVersion`, `contentVersion`, `exportedAt` et `progress`. Les sauvegardes historiques au format 1 (`2026-10-chapitre-1`) sont migrées en conservant missions, réponses et prolongements. La clé navigateur historique est conservée. L’import, limité à 5 Mo, valide le fichier, affiche un résumé et demande confirmation avant remplacement ; il ne fusionne pas les parcours. Un fichier abîmé est récupéré en partie : la fenêtre de confirmation annonce le nombre d’éléments ignorés. Un fichier étranger au site ou d’une version inconnue est refusé, sans remplacer le travail courant. La réinitialisation efface aussi les cours, projets et récompenses. Sur un appareil partagé, exporter avant de réinitialiser ou de fermer le navigateur.
+
+Le rangement manuel et le curseur de la trace sont inclus dans la sauvegarde. Ces champs sont facultatifs : les fichiers créés avant ces améliorations restent compatibles. Les affectations impossibles, les boîtes surchargées et les curseurs de forme incorrecte sont écartés lors de l’import.
 
 Les essais restent illimités. Le carnet des exercices de tests conserve les 100 derniers essais par variante pour garder les sauvegardes légères et réimportables.
 

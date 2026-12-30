@@ -59,13 +59,18 @@ const nav = [
             route.meta.title
           }}</span>
         </div>
-        <RouterLink :to="{ path: '/sources', hash: '#fonctionnement' }" class="help-link"
+        <RouterLink
+          :to="{ path: '/sources', hash: '#fonctionnement' }"
+          class="help-link"
+          aria-label="Comment ça marche"
           ><AppIcon name="info" :size="17" /><span>Comment ça marche</span></RouterLink
         >
       </header>
       <div v-if="storage.message" class="storage-warning" role="status">
         <AppIcon name="warning" />{{ storage.message }}
-        <RouterLink to="/sauvegarde">Exporter</RouterLink>
+        <RouterLink to="/sauvegarde">{{
+          storage.recovery ? 'Voir la copie' : 'Exporter'
+        }}</RouterLink>
       </div>
       <main id="main-content" tabindex="-1"><RouterView /></main>
       <footer class="page-footer">

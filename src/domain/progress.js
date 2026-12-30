@@ -1,5 +1,10 @@
 import { missions } from '../content/missions.js';
 export const STORAGE_KEY = 'atelier-nsi.progress.v1';
+export const RECOVERY_KEY = `${STORAGE_KEY}.recuperation`;
+// Limites communes à l’écriture et à la relecture : ce que le site enregistre doit
+// toujours pouvoir être relu.
+export const MAX_TEXT = 100000;
+const MAX_NUMBER = 100000;
 export const CONTENT_VERSION = '2026-11-programmes-complets';
 const LEGACY_CONTENT_VERSION = '2026-10-chapitre-1';
 const ids = missions.map((m) => m.id);
@@ -56,12 +61,30 @@ export function getBadges(p) {
   if (Object.values(p.missions).some(reflectionComplete)) badges.push('expliquer');
   return badges;
 }
-export function createExport(progress) {
+// Copie simple des données, avec nombres et textes ramenés aux limites de relecture.
+function portable(value, onShorten) {
+  if (typeof value === 'number')
+    return Number.isNaN(value) ? 0 : Math.max(-MAX_NUMBER, Math.min(MAX_NUMBER, value));
+  if (typeof value === 'string') {
+    if (value.length <= MAX_TEXT) return value;
+    onShorten?.();
+    return value.slice(0, MAX_TEXT);
+  }
+  if (Array.isArray(value)) return value.map((item) => portable(item, onShorten));
+  if (value && typeof value === 'object')
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([, item]) => item !== undefined)
+        .map(([key, item]) => [key, portable(item, onShorten)])
+    );
+  return value;
+}
+export function createExport(progress, onShorten) {
   return {
     formatVersion: 2,
     contentVersion: CONTENT_VERSION,
     exportedAt: new Date().toISOString(),
-    progress: JSON.parse(JSON.stringify(progress))
+    progress: portable(progress, onShorten)
   };
 }
 const plain = (value) =>
@@ -76,8 +99,8 @@ const fail = () => {
 };
 function safeData(value, depth = 0) {
   if (depth > 14) return false;
-  if (typeof value === 'string') return value.length <= 100000;
-  if (typeof value === 'number') return Number.isFinite(value) && Math.abs(value) <= 100000;
+  if (typeof value === 'string') return value.length <= MAX_TEXT;
+  if (typeof value === 'number') return Number.isFinite(value) && Math.abs(value) <= MAX_NUMBER;
   if (value === null || typeof value === 'boolean') return true;
   if (Array.isArray(value))
     return value.length <= 500 && value.every((v) => safeData(v, depth + 1));
@@ -209,6 +232,10 @@ export function parseExport(text) {
     data.contentVersion = CONTENT_VERSION;
     data.formatVersion = 2;
   }
+  checkContents(p);
+  return data;
+}
+function checkContents(p) {
   if (!validCourses(p.courses)) fail();
   if (p.videos !== undefined && !validVideos(p.videos)) fail();
   for (const [id, extension] of Object.entries(p.extensions)) {
@@ -269,7 +296,93 @@ export function parseExport(text) {
       fail();
     if (m.activity !== undefined && !validActivity(m.activity, id)) fail();
   }
-  return data;
+}
+
+// Le plus petit objet accepté à chaque endroit de la sauvegarde : la récupération
+// repart de lui, puis rajoute un à un les éléments valides.
+function smallestValid(path) {
+  const [part, , list] = path;
+  if (part === 'courses' && path.length === 2) return { lessons: {} };
+  if (part === 'courses' && path.length === 4 && list === 'lessons') return freshCourseLesson();
+  if (part === 'extensions' && path.length === 2)
+    return { code: '', reflection: '', modelSeen: false, success: false };
+  return {};
+}
+function salvage(value, path, accepts, onDrop) {
+  if (accepts(value)) return value;
+  const kept = smallestValid(path);
+  if (!plain(value) || !accepts(kept)) return undefined;
+  for (const [key, item] of Object.entries(value)) {
+    const result = salvage(
+      item,
+      [...path, key],
+      (candidate) => accepts({ ...kept, [key]: candidate }),
+      onDrop
+    );
+    if (result === undefined) onDrop();
+    else kept[key] = result;
+  }
+  return kept;
+}
+// Relit une sauvegarde refusée par parseExport en écartant seulement les éléments
+// fautifs. Renvoie null si le fichier ne vient pas d’une version connue du site.
+export function repairExport(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!plain(data) || !plain(data.progress)) return null;
+  const { progress, ...header } = data;
+  let dropped = 0,
+    shortened = 0;
+  let base;
+  try {
+    base = parseExport(
+      JSON.stringify({
+        ...header,
+        progress: {
+          contentVersion: progress.contentVersion,
+          lastMission: ids[0],
+          missions: {},
+          extensions: {},
+          courses: {}
+        }
+      })
+    );
+  } catch {
+    return null;
+  }
+  const source = portable(progress, () => shortened++);
+  if (ids.includes(source.lastMission)) base.progress.lastMission = source.lastMission;
+  for (const part of ['missions', 'extensions', 'courses', 'videos']) {
+    if (source[part] === undefined) continue;
+    const accepts = (value) => {
+      try {
+        const candidate = { ...base.progress, [part]: value };
+        if (!plain(candidate.extensions) || !safeData(candidate.extensions)) return false;
+        if (!plain(candidate.missions)) return false;
+        checkContents(candidate);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const result = salvage(source[part], [part], accepts, () => dropped++);
+    if (result === undefined) dropped++;
+    else base.progress[part] = result;
+  }
+  return { data: base, dropped, shortened };
+}
+// Reprend un autre état en modifiant les objets en place : les composants affichés
+// gardent leurs références, et seules les valeurs différentes changent.
+export function mergeInto(target, source) {
+  for (const key of Object.keys(target)) if (!Object.hasOwn(source, key)) delete target[key];
+  for (const [key, value] of Object.entries(source)) {
+    if (plain(value) && plain(target[key])) mergeInto(target[key], value);
+    else if (JSON.stringify(target[key]) !== JSON.stringify(value)) target[key] = value;
+  }
 }
 
 export function freshCourseLesson() {
