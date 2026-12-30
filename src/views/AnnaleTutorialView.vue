@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { loadAnnale } from '../content/annales/catalog.js';
 import { correctionAvailable, annaleSolved } from '../domain/annales.js';
 import { useCourses } from '../composables/useCourses.js';
+import { usePageTitle } from '../composables/usePageTitle.js';
 import CourseExercise from '../components/courses/CourseExercise.vue';
 import RichText from '../components/courses/RichText.vue';
 
@@ -13,6 +14,7 @@ const tutorial = ref(null),
   loading = ref(false),
   error = ref('');
 const { entry, exerciseEntry } = useCourses('terminale');
+usePageTitle(() => tutorial.value?.title);
 const saved = computed(() => (tutorial.value ? entry(tutorial.value.id) : null));
 const sections = computed(() => tutorial.value?.sections || []);
 const activeSection = computed(

@@ -60,6 +60,7 @@ test('les missions et l’éditeur restent utilisables à 360 px sans débordeme
   await page.setViewportSize({ width: 360, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Ma sauvegarde', exact: true })).toBeVisible();
   for (const id of ['comprendre', 'ordonner', 'decomposer', 'prevoir', 'tester', 'programmer']) {
     await practice(page, id);

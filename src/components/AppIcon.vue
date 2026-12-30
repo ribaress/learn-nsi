@@ -33,7 +33,12 @@ import {
   PhArrowSquareOut,
   PhSparkle,
   PhStarFour,
-  PhMonitorPlay
+  PhMonitorPlay,
+  PhList,
+  PhListChecks,
+  PhExam,
+  PhLinkSimple,
+  PhLockSimple
 } from '@phosphor-icons/vue';
 defineProps({
   name: String,
@@ -74,7 +79,12 @@ const icons = {
   external: PhArrowSquareOut,
   sparkle: PhSparkle,
   starFour: PhStarFour,
-  video: PhMonitorPlay
+  video: PhMonitorPlay,
+  menu: PhList,
+  checklist: PhListChecks,
+  exam: PhExam,
+  link: PhLinkSimple,
+  lock: PhLockSimple
 };
 </script>
 <template>

@@ -5,7 +5,7 @@ import BookScene from '../components/BookScene.vue';
 import ProgressPanel from '../components/ProgressPanel.vue';
 import { missions } from '../content/missions.js';
 import { useProgress } from '../composables/useProgress.js';
-import { levels } from '../content/courses/catalog.js';
+import { levels, chapterSummaries, lessonUrl } from '../content/courses/catalog.js';
 import { courseLessonComplete } from '../domain/progress.js';
 import GameProgress from '../components/courses/GameProgress.vue';
 const { progress, complete, completed } = useProgress();
@@ -14,6 +14,19 @@ const finishedCount = (level) =>
   Object.values(progress.courses[level]?.lessons || {}).filter((entry) =>
     courseLessonComplete(entry, Object.keys(entry.exercises))
   ).length;
+const activities = (n) => `${n} ${n > 1 ? 'activités terminées' : 'activité terminée'}`;
+// Dernière leçon ouverte dans chaque niveau, pour repartir en un geste.
+const resume = computed(() =>
+  Object.fromEntries(
+    levels.map(({ id }) => {
+      const last = progress.courses[id]?.lastLesson;
+      const lesson = chapterSummaries(id)
+        .find((chapter) => chapter.id === last?.chapter)
+        ?.lessons.find((item) => item.id === last.lesson);
+      return [id, lesson && { title: lesson.title, url: lessonUrl(id, last.chapter, lesson.id) }];
+    })
+  )
+);
 </script>
 <template>
   <div class="home-layout">
@@ -29,11 +42,18 @@ const finishedCount = (level) =>
         <article v-for="level in levels" :key="level.id" class="level-card" :class="level.color">
           <span class="eyebrow">{{ level.subtitle }}</span>
           <h2>{{ level.title }}</h2>
-          <p>{{ level.description }}</p>
+          <p v-if="resume[level.id]">
+            Ta dernière leçon : <strong>{{ resume[level.id].title }}</strong>
+          </p>
+          <p v-else>{{ level.description }}</p>
           <span class="small"
-            >{{ level.chapters }} chapitres · {{ finishedCount(level.id) }} activité(s)
-            terminée(s)</span
-          ><RouterLink :to="`/niveau/${level.id}`" class="button primary"
+            ><RouterLink v-if="resume[level.id]" :to="`/niveau/${level.id}`" class="level-chapters"
+              >Voir les {{ level.chapters }} chapitres</RouterLink
+            ><template v-else>{{ level.chapters }} chapitres</template> ·
+            {{ activities(finishedCount(level.id)) }}</span
+          ><RouterLink v-if="resume[level.id]" :to="resume[level.id].url" class="button primary"
+            >Reprendre la leçon<AppIcon name="right" :size="17" /></RouterLink
+          ><RouterLink v-else :to="`/niveau/${level.id}`" class="button primary"
             >Explorer {{ level.short }}<AppIcon name="right" :size="17"
           /></RouterLink>
         </article>
@@ -74,8 +94,8 @@ const finishedCount = (level) =>
         <BookScene hero />
       </section>
       <div class="section-heading">
-        <h2>Ton parcours</h2>
-        <span>6 missions, un premier pas vers Python</span>
+        <h2>Les six missions</h2>
+        <span>Un premier pas vers Python</span>
       </div>
       <div class="mission-list">
         <RouterLink

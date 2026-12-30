@@ -3,12 +3,12 @@ import { computed } from 'vue';
 import { useProgress } from '../../composables/useProgress.js';
 import { gameSummary } from '../../domain/gamification.js';
 import AppIcon from '../AppIcon.vue';
-defineProps({ compact: Boolean });
+defineProps({ compact: Boolean, slim: Boolean });
 const { progress } = useProgress();
 const game = computed(() => gameSummary(progress));
 </script>
 <template>
-  <section class="game-progress panel" :class="{ compact }" aria-label="Mon aventure">
+  <section class="game-progress panel" :class="{ compact, slim }" aria-label="Mon aventure">
     <div class="game-topline">
       <span class="game-star" aria-hidden="true"
         ><AppIcon name="starFour" :size="24" weight="fill"
@@ -38,7 +38,7 @@ const game = computed(() => gameSummary(progress));
           : 'Toutes les étapes de l’aventure sont ouvertes !'
       }}
     </p>
-    <template v-if="!compact"
+    <template v-if="!compact && !slim"
       ><div class="game-quest">
         <span aria-hidden="true">⚑</span>
         <div>

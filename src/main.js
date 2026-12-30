@@ -7,6 +7,7 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import App from './App.vue';
 import HomeView from './views/HomeView.vue';
+import { pageTitle } from './composables/usePageTitle.js';
 import './style.css';
 import './courses.css';
 import './annales.css';
@@ -79,8 +80,8 @@ const router = createRouter({
   ],
   scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 20 } : { top: 0 })
 });
-router.afterEach((to) => {
-  document.title = `${to.meta.title} — Atelier NSI`;
+router.afterEach((to, from) => {
+  if (to.path !== from.path) pageTitle.value = '';
   setTimeout(() => document.querySelector('#main-content')?.focus({ preventScroll: true }), 0);
 });
 createApp(App).use(router).mount('#app');

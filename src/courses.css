@@ -27,26 +27,36 @@
   background: linear-gradient(145deg, #fff2e9, white 70%);
   border-top: 4px solid #e5ac86;
 }
+/* Le niveau se lit à la couleur du bandeau ; le texte garde la même encre partout. */
+.level-card.mint,
+.level-card.purple,
+.level-card.peach {
+  color: var(--ink);
+}
 .level-card h2 {
-  font-size: 23px;
+  font-size: 1.4375rem;
+}
+.level-chapters {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .level-card p {
-  font-size: 13px;
+  font-size: var(--text-md);
   margin: 0;
   flex: 1;
 }
 .level-card .button {
-  font-size: 12px;
+  font-size: var(--text-sm);
   width: 100%;
   margin-top: 7px;
   padding: 12px 8px;
 }
 .eyebrow {
   display: block;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 650;
   color: #62577f;
   margin-bottom: 7px;
 }
@@ -80,11 +90,11 @@
   background: #f3faf6;
 }
 .lesson-opening h2 {
-  font-size: 25px;
+  font-size: 1.5625rem;
   line-height: 1.45;
 }
 .lesson-opening .opening-story {
-  font-size: 16px;
+  font-size: var(--text-lg);
   line-height: 1.95;
 }
 .opening-purpose {
@@ -94,7 +104,7 @@
 }
 .opening-purpose p {
   margin: 7px 0 0;
-  font-size: 14px;
+  font-size: var(--text-base);
   line-height: 1.9;
 }
 .lesson-opening h3 {
@@ -105,7 +115,7 @@
   margin-bottom: 0;
 }
 .lesson-opening li {
-  font-size: 14px;
+  font-size: var(--text-base);
   padding: 6px 0;
   line-height: 1.8;
 }
@@ -124,22 +134,22 @@
   background: #fcfbff;
 }
 .prerequisite-card h3 {
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.5;
   margin-bottom: 13px;
 }
 .prerequisite-card > p {
-  font-size: 14px;
+  font-size: var(--text-base);
   line-height: 1.9;
 }
 .recap-example {
   padding: 13px;
   background: #f2eefb;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .recap-example p {
-  font-size: 13px;
+  font-size: var(--text-md);
   line-height: 1.85;
   margin: 7px 0 0;
 }
@@ -153,7 +163,7 @@
 }
 .reading-table caption {
   text-align: left;
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 700;
   color: #504468;
   padding: 15px;
@@ -161,7 +171,7 @@
 }
 .reading-table th,
 .reading-table td {
-  font-size: 13px;
+  font-size: var(--text-md);
   padding: 12px 15px;
   line-height: 1.6;
 }
@@ -179,7 +189,7 @@
   min-width: 0;
 }
 .reading-check legend {
-  font-size: 15px;
+  font-size: var(--text-lg);
   font-weight: 700;
   padding: 0;
   line-height: 1.8;
@@ -193,7 +203,7 @@
   background: white;
   border: 1px solid #e2dbed;
   border-radius: 9px;
-  font-size: 14px;
+  font-size: var(--text-base);
   line-height: 1.8;
   cursor: pointer;
 }
@@ -214,13 +224,13 @@
   border-color: #75a98d;
 }
 .reading-check-feedback p {
-  font-size: 14px;
+  font-size: var(--text-base);
   line-height: 1.9;
   margin: 7px 0 0;
 }
 .reading-check > .small {
   margin: 14px 0 0;
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 .inline-reading-lab {
   padding: 22px;
@@ -236,7 +246,7 @@
   margin: 28px 0;
 }
 .paired-examples h2 {
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 .life-example {
   border: 1px solid #d4e6dd;
@@ -246,12 +256,12 @@
   margin-top: 20px;
 }
 .life-example h3 {
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.5;
   margin-bottom: 15px;
 }
 .life-example p {
-  font-size: 14px;
+  font-size: var(--text-base);
   line-height: 1.95;
 }
 .life-connection {
@@ -263,7 +273,7 @@
   margin: 8px 0 0;
 }
 .analogy-limit {
-  font-size: 12px !important;
+  font-size: var(--text-sm) !important;
   color: #5a5f61;
   border-top: 1px solid #d8e5de;
   padding-top: 15px;
@@ -281,10 +291,10 @@
     padding: 20px;
   }
   .lesson-opening h2 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .lesson-opening .opening-story {
-    font-size: 15px;
+    font-size: var(--text-lg);
   }
   .prerequisite-card,
   .reading-check,
@@ -292,7 +302,7 @@
     padding: 17px;
   }
   .reading-check label {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .life-example {
     padding: 18px;
@@ -327,7 +337,7 @@
   border-radius: 10px;
   box-shadow: 0 8px 28px #21163530;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.75;
   pointer-events: none;
 }
@@ -335,7 +345,7 @@
   display: block;
   color: #f5d481;
   margin-bottom: 5px;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 .game-progress {
   padding: 22px;
@@ -343,6 +353,41 @@
 }
 .game-progress.compact {
   padding: 17px 21px;
+}
+/* Dans une leçon, une seule ligne : le contenu reste l’essentiel. */
+.game-progress.slim {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 16px;
+  margin-bottom: 18px;
+}
+.slim .game-topline > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.slim .game-topline strong {
+  font-size: var(--text-lg);
+}
+.slim .game-star {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.slim .game-star svg {
+  width: 17px;
+  height: 17px;
+}
+.slim .game-medals {
+  display: none;
+}
+.slim .game-xp-track {
+  flex: 1;
+  margin: 0;
+}
+.slim.game-progress > p {
+  margin: 0;
 }
 .game-topline {
   display: flex;
@@ -353,11 +398,11 @@
   flex: 1;
 }
 .game-topline strong {
-  font-size: 23px;
+  font-size: 1.4375rem;
   letter-spacing: -0.5px;
 }
 .game-topline .eyebrow {
-  font-size: 9px;
+  font-size: var(--text-xs);
   margin: 0;
 }
 .game-star {
@@ -369,10 +414,10 @@
   color: #8a6010;
   border: 1px solid #dbc585;
   border-radius: 12px;
-  font-size: 27px;
+  font-size: 1.6875rem;
 }
 .game-medals {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #655a7c;
 }
 .game-xp-track {
@@ -391,7 +436,7 @@
 }
 .game-progress > p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 .home-aside .game-topline {
   flex-wrap: wrap;
@@ -411,11 +456,11 @@
   border-radius: 12px;
 }
 .game-quest > span {
-  font-size: 31px;
+  font-size: 1.9375rem;
   color: #7960af;
 }
 .game-quest p {
-  font-size: 13px;
+  font-size: var(--text-md);
   margin: 3px 0 0;
 }
 .game-badges {
@@ -440,18 +485,18 @@
   color: #654600;
 }
 .game-badges > div > span {
-  font-size: 30px;
+  font-size: 1.875rem;
   line-height: 1.2;
 }
 .game-badges strong {
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .game-badges p {
-  font-size: 11px;
+  font-size: var(--text-sm);
   margin: 5px 0;
 }
 .game-badges small {
-  font-size: 10px;
+  font-size: var(--text-xs);
 }
 .game-reward {
   background: #fff2cc;
@@ -470,12 +515,12 @@
   background: #f6f4fa;
   color: #73697e;
 }
-.locked-exercise > span {
+.locked-exercise > svg {
   float: left;
-  margin: 0 12px 0 0;
+  margin: 1px 12px 0 0;
 }
 .locked-exercise p {
-  font-size: 13px;
+  font-size: var(--text-md);
   margin: 7px 0 0;
 }
 .step-lock-note {
@@ -483,7 +528,7 @@
   background: #f2eff8;
   border-radius: 9px;
   color: #655a77;
-  font-size: 12px;
+  font-size: var(--text-sm);
   margin: 15px 0;
 }
 .oral-explanation {
@@ -491,11 +536,7 @@
   align-items: center;
   gap: 10px;
   margin: 20px 0;
-  font-size: 13px;
-}
-.course-stepper button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+  font-size: var(--text-md);
 }
 @keyframes reward-in {
   from {
@@ -514,14 +555,21 @@
   .game-progress.compact {
     padding: 15px;
   }
+  .game-progress.slim {
+    padding: 8px 12px;
+    gap: 12px;
+  }
+  .game-progress.slim > p {
+    display: none;
+  }
   .game-medals {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .course-stepper button {
     min-width: 0;
   }
   .game-topline .eyebrow {
-    font-size: 8px;
+    font-size: var(--text-xs);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -537,7 +585,7 @@
   align-items: center;
   gap: 12px;
   padding: 16px 0 32px;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .course-home-note svg {
   flex-shrink: 0;
@@ -573,7 +621,7 @@
 }
 .course-chapter h2,
 .course-projects h2 {
-  font-size: 23px;
+  font-size: 1.4375rem;
 }
 .course-chapter .section-heading {
   margin: 0 0 15px;
@@ -597,18 +645,18 @@
 }
 .course-lesson-link strong {
   display: block;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 .course-lesson-link div > span {
   display: block;
   color: #625d75;
-  font-size: 12px;
+  font-size: var(--text-sm);
   margin-top: 4px;
 }
 .course-lesson-link > small {
   flex-shrink: 0;
   color: #625d75;
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 .lesson-dot {
   display: flex;
@@ -637,7 +685,7 @@
 .course-stepper button {
   min-height: 50px;
   justify-content: center;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 .course-lesson-content {
   padding: 34px 38px;
@@ -649,7 +697,7 @@
   white-space: pre-line;
 }
 .course-lesson-content pre {
-  font-size: 13px;
+  font-size: var(--text-md);
   background: #f5f4fa;
   padding: 18px;
   border: 1px solid var(--line);
@@ -676,7 +724,7 @@
 .course-explanation p,
 .course-example p,
 .exercise-prompt {
-  font-size: 15px;
+  font-size: var(--text-lg);
   line-height: 1.95;
 }
 .course-examples {
@@ -690,22 +738,22 @@
   padding: 23px;
 }
 .course-example h3 {
-  font-size: 18px;
+  font-size: 1.125rem;
   margin-bottom: 14px;
 }
 .example-result {
   background: #eff7f3;
   border-left: 3px solid #70a88f;
   padding: 13px 17px;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 .example-result p {
   margin: 5px 0 0;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 .course-official {
   margin: 25px 0;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: #625d75;
 }
 .course-official li {
@@ -741,10 +789,10 @@
   color: var(--accent-dark);
 }
 .exercise-heading h3 {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .course-status {
-  font-size: 11px;
+  font-size: var(--text-sm);
   border-radius: 20px;
   padding: 5px 11px;
   background: #e4f4ea;
@@ -752,7 +800,7 @@
 }
 .course-exercise form > label {
   display: block;
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 650;
 }
 .course-exercise form > input,
@@ -769,7 +817,7 @@
   margin-top: 15px;
 }
 .source-credit {
-  font-size: 12px;
+  font-size: var(--text-sm);
   border-top: 1px solid var(--line);
   padding-top: 15px;
   margin-top: 20px;
@@ -805,7 +853,7 @@
 }
 .gold-heading > span {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .gold-hints {
   padding: 0;
@@ -818,7 +866,7 @@
 .gold-hint p {
   margin: 5px 0 0;
   white-space: pre-wrap;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 .gold-button,
 .hint-panel .button {
@@ -872,7 +920,7 @@
 .graph-lab > label,
 .web-lab label {
   display: block;
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 650;
   margin-bottom: 14px;
 }
@@ -899,7 +947,7 @@
   margin: 18px 0;
 }
 .lab-controls .button {
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .lab-observation {
   background: #f3f0fc;
@@ -907,7 +955,7 @@
   border-left: 3px solid var(--accent);
   padding: 17px;
   margin: 20px 0;
-  font-size: 14px;
+  font-size: var(--text-base);
   min-height: 55px;
 }
 .lab-values {
@@ -932,11 +980,11 @@
   max-width: 100%;
 }
 .lab-cell small {
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: #625d75;
 }
 .lab-cell strong {
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 .lab-cell.highlight {
   background: #e7defc;
@@ -962,7 +1010,7 @@
   max-width: 100%;
 }
 .variable-cards dt {
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-family: monospace;
 }
 .variable-cards dd {
@@ -977,7 +1025,7 @@
   padding: 13px 0;
   overflow: auto;
   margin: 20px 0;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 .trace-code > div {
   display: flex;
@@ -993,6 +1041,9 @@
 .trace-code .current {
   background: #655197;
   border-left: 4px solid #f0d77d;
+}
+.trace-code .current span {
+  color: #ece6fa;
 }
 .graph-canvas {
   display: block;
@@ -1049,10 +1100,10 @@
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 .bit-row strong {
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 .bit-row small {
-  font-size: 10px;
+  font-size: var(--text-xs);
 }
 .logic-output {
   background: #e3f3ea;
@@ -1065,7 +1116,7 @@
   justify-content: center;
   gap: 20px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--text-sm);
   text-align: center;
 }
 .color-pixel {
@@ -1082,7 +1133,7 @@
   gap: 14px;
   justify-content: space-between;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--text-md);
   text-align: center;
   padding: 18px 0;
 }
@@ -1151,7 +1202,7 @@
   padding: 14px;
   min-height: 120px;
   font-family: Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--text-md);
   line-height: 1.65;
   background: #fcfbff;
   tab-size: 4;
@@ -1166,7 +1217,7 @@
   margin: 22px 0;
 }
 .web-results {
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 .lesson-result-list {
   list-style: none;
@@ -1175,18 +1226,60 @@
 .lesson-result-list li {
   padding: 13px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: var(--text-base);
+}
+.coverage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px 24px;
+  margin-bottom: 22px;
+}
+.coverage-toolbar label {
+  display: grid;
+  gap: 7px;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.coverage-toolbar select {
+  min-width: 220px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #cfc6df;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+}
+.coverage-toolbar p {
+  margin: 0;
+  padding-bottom: 11px;
+}
+.coverage-panel {
+  overflow: hidden;
+}
+.coverage-panel > h2,
+.coverage-panel > p {
+  margin-inline: 26px;
+}
+.coverage-panel > h2 {
+  padding-top: 26px;
+}
+.coverage-panel > p {
+  margin-block: 10px 22px;
+}
+.coverage-panel :is(th, td) {
+  padding-inline: 26px;
 }
 .coverage-table small {
   display: block;
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: #625d75;
   margin-top: 6px;
 }
 .coverage-table a {
   display: block;
   color: var(--accent-dark);
-  font-size: 12px;
+  font-size: var(--text-sm);
   padding: 6px 0;
   text-decoration: underline;
 }
@@ -1252,8 +1345,8 @@
     display: none;
   }
   .course-stepper button {
-    font-size: 11px;
-    padding: 12px 3px;
+    font-size: var(--text-xs);
+    padding: 12px 2px;
   }
   .course-objectives {
     padding: 18px;
@@ -1261,7 +1354,7 @@
   .course-explanation p,
   .course-example p,
   .exercise-prompt {
-    font-size: 14px;
+    font-size: var(--text-base);
   }
   .course-example {
     padding: 18px;
@@ -1284,7 +1377,7 @@
     padding: 16px;
   }
   .course-lesson-content pre {
-    font-size: 12px;
+    font-size: var(--text-sm);
     padding: 13px;
   }
   .sensor-chain {
@@ -1297,10 +1390,10 @@
     min-width: 110px;
   }
   .exercise-heading h3 {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .course-code-input {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .course-lesson-content .python-editor {
     padding: 0;

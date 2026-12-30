@@ -37,7 +37,7 @@
   display: grid;
   gap: 8px;
   font-weight: 650;
-  font-size: 13px;
+  font-size: var(--text-md);
   min-width: 0;
 }
 .annales-filters select,
@@ -62,7 +62,7 @@
   min-width: 0;
 }
 .annale-card h2 {
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 .annale-card h2 a:hover {
   color: var(--accent-dark);
@@ -79,7 +79,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: #5b4e86;
 }
@@ -89,7 +89,7 @@
   gap: 7px;
 }
 .annale-tags span {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #5c5278;
   padding: 4px 9px;
   background: #f1eef9;
@@ -124,7 +124,7 @@
 .annale-question-context {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 13px;
+  font-size: var(--text-md);
   padding: 18px;
   border-radius: 10px;
   background: #f5f4fa;
@@ -140,7 +140,7 @@
   margin: 0 0 24px;
 }
 .annale-step-nav a {
-  font-size: 12px;
+  font-size: var(--text-sm);
   padding: 9px 12px;
   border: 1px solid var(--line);
   background: white;
@@ -151,7 +151,7 @@
 }
 .annale-guidance {
   color: #554b70;
-  font-size: 14px;
+  font-size: var(--text-base);
   padding: 14px 17px;
   background: #f5f3fb;
   border-left: 3px solid #b7aee4;
@@ -217,7 +217,7 @@
 }
 .annale-section-button span {
   display: block;
-  font-size: 12px;
+  font-size: var(--text-sm);
   margin-top: 8px;
 }
 .annale-writing textarea {

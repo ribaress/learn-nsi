@@ -214,11 +214,11 @@ function reset() {
   min-width: 0;
 }
 .packing-heading h3 {
-  font-size: 16px;
+  font-size: var(--text-lg);
   color: var(--ink);
 }
 .packing-heading p {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: #776c86;
   line-height: 1.8;
   margin: 8px 0 0;
@@ -228,7 +228,7 @@ function reset() {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--text-sm);
   margin: 18px 0 14px;
   color: #776a87;
 }
@@ -271,7 +271,7 @@ function reset() {
   box-shadow: 2px 2px 0 #d9d3e755;
 }
 .manual-book small {
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: #6d5f80;
   line-height: 1;
 }
@@ -290,10 +290,10 @@ function reset() {
   align-items: center;
   gap: 8px;
   color: #417a65;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .selection-note {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #766783;
   line-height: 1.8;
   margin: 12px 0 16px;
@@ -324,10 +324,10 @@ function reset() {
   color: #785d40;
 }
 .manual-box header strong {
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .manual-box header > span {
-  font-size: 11px;
+  font-size: var(--text-sm);
   background: #fff9;
   padding: 3px 7px;
   border-radius: 5px;
@@ -361,14 +361,14 @@ function reset() {
 }
 .manual-slot.occupied span {
   font-weight: 700;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .manual-slot.occupied svg {
   opacity: 0.65;
 }
 .place-book {
   width: 100%;
-  font-size: 11px !important;
+  font-size: var(--text-sm) !important;
   min-height: 42px !important;
   padding: 9px !important;
   border-color: #ddc4a8 !important;
@@ -376,7 +376,7 @@ function reset() {
   background: #fffdf8 !important;
 }
 .remove-box {
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: #80694d;
   min-height: 36px;
   justify-content: center;
@@ -391,11 +391,11 @@ function reset() {
   flex-wrap: wrap;
 }
 .packing-actions > .text-link {
-  font-size: 11px;
+  font-size: var(--text-sm);
   min-height: 38px;
 }
 .packing-message {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #686078;
   line-height: 1.8;
   margin: 16px 0 0;
@@ -423,16 +423,16 @@ function reset() {
     padding: 16px 12px;
   }
   .packing-heading p {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .packing-heading h3 {
-    font-size: 14px;
+    font-size: var(--text-base);
   }
   .packing-heading > svg {
     display: none;
   }
   .packing-summary {
-    font-size: 11px;
+    font-size: var(--text-sm);
     flex-direction: column;
     gap: 3px;
   }
@@ -447,10 +447,10 @@ function reset() {
     padding: 13px 12px;
   }
   .manual-box header strong {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .remove-box {
-    font-size: 11px;
+    font-size: var(--text-sm);
     min-height: 44px;
   }
   .packing-actions > .button,
@@ -458,13 +458,13 @@ function reset() {
     min-height: 44px;
   }
   .packing-actions > .text-link {
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
   .packing-message {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .selection-note {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
 }
 @media (prefers-reduced-motion: reduce) {

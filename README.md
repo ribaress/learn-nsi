@@ -12,7 +12,7 @@ L’ancien chapitre « Du problème à la solution » reste disponible comme ate
 - **Première NSI** : histoire, représentations des données, types construits, tables, interactions Web, machines et systèmes, programmation et algorithmique.
 - **Terminale NSI** : histoire, structures, bases de données et SQL, architectures et réseaux, langages et programmation, algorithmique.
 
-L’accueil donne accès aux niveaux ; **Vidéos** regroupe les vidéos explicatives de chaque thème ; **Les programmes** affiche la correspondance capacité → leçon et la page du programme officiel. Dans chaque niveau, un bouton reprend la dernière leçon. Les sommaires sont légers ; le contenu complet est chargé par chapitre lors de son ouverture.
+L’accueil donne accès aux niveaux ; **Vidéos** regroupe les vidéos explicatives de chaque thème ; **Les programmes** affiche la correspondance capacité → leçon et la page du programme officiel. L’accueil et chaque niveau proposent de reprendre la dernière leçon ouverte. Sur téléphone, le bouton **Menu** affiche toutes les rubriques avec leur nom. Les sommaires sont légers ; le contenu complet est chargé par chapitre lors de son ouverture.
 
 Les cinq projets sont un reportage numérique responsable en SNT, un tableau de bord CSV et un quiz Web en première, un labyrinthe et une médiathèque SQL en terminale. Leurs étapes, données, exemples, outils, tests et corrigés restent dans le site.
 
@@ -316,7 +316,7 @@ src/content/videos.js   Questions de visionnage par thème et utilitaires vidéo
 src/content/video-list.js Vidéos explicatives vérifiées, par niveau et chapitre
 src/domain/        Validation des exercices et des sauvegardes
 src/domain/annales.js Déblocage des corrigés et filtrage des annales
-src/composables/   État Vue et persistance
+src/composables/   État Vue, persistance et titre de la page
 src/components/    Illustrations, activités, éditeur et éléments partagés
 src/components/courses/ Cadre des leçons, laboratoires, définitions, aides, vidéos et récompenses
 src/python/        Worker Pyodide et gestion des exécutions

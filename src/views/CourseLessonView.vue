@@ -4,6 +4,8 @@ import { useRoute } from 'vue-router';
 import { loadChapter, levelById, officialSource, lessonUrl } from '../content/courses/catalog.js';
 import { projectsFor } from '../content/courses/projects.js';
 import { useCourses } from '../composables/useCourses.js';
+import { usePageTitle } from '../composables/usePageTitle.js';
+import AppIcon from '../components/AppIcon.vue';
 import CourseExercise from '../components/courses/CourseExercise.vue';
 import InteractiveActivity from '../components/courses/InteractiveActivity.vue';
 import RichText from '../components/courses/RichText.vue';
@@ -26,6 +28,7 @@ const entries = computed(
       exerciseEntry(lesson.value.id, e.id, e.starter || '', e.files || {})
     ) || []
 );
+usePageTitle(() => lesson.value?.title);
 const next = computed(
   () =>
     chapter.value?.lessons[chapter.value.lessons.findIndex((l) => l.id === lesson.value?.id) + 1]
@@ -103,7 +106,7 @@ function readingEntry(field, index, initial) {
         >
         <h1>{{ lesson.title }}</h1>
       </div>
-      <GameProgress compact />
+      <GameProgress slim />
       <nav class="lesson-stepper course-stepper" aria-label="Étapes de la leçon">
         <button
           v-for="(label, index) in steps"
@@ -114,7 +117,12 @@ function readingEntry(field, index, initial) {
           :class="{ active: current.step === index }"
           @click="step(index)"
         >
-          {{ index + 1 }} {{ label }}{{ index > availableStep ? ' · verrouillé' : '' }}
+          <span class="step-number">{{ index + 1 }}</span
+          >{{ label
+          }}<template v-if="index > availableStep"
+            ><span class="sr-only"> · verrouillé</span
+            ><AppIcon class="step-lock" name="lock" :size="15"
+          /></template>
         </button>
       </nav>
       <section v-if="current.step === 0" class="panel course-lesson-content">
@@ -308,7 +316,7 @@ function readingEntry(field, index, initial) {
             :index="index"
           />
           <div v-else class="locked-exercise">
-            <span aria-hidden="true">🔒</span>
+            <AppIcon name="lock" :size="22" />
             <h3>Exercice {{ index + 1 }} · {{ exercise.title }}</h3>
             <p>Réponds à l’exercice précédent pour le débloquer.</p>
           </div></template

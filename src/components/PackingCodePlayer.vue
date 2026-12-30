@@ -158,17 +158,17 @@ onBeforeUnmount(pause);
   color: var(--accent);
 }
 .code-player-heading h3 {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--ink);
 }
 .code-player-heading p {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: #766b84;
   margin: 8px 0 0;
   line-height: 1.8;
 }
 .trace-parameters {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #766783;
   padding: 11px 13px;
   border: 1px solid #e8e0f2;
@@ -203,12 +203,12 @@ onBeforeUnmount(pause);
 }
 .guided-code code {
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--text-md);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .code-line-number {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #b1a4c8;
   line-height: 2.2;
   user-select: none;
@@ -239,12 +239,12 @@ onBeforeUnmount(pause);
 }
 .trace-variables label {
   font:
-    11px Consolas,
+    var(--text-sm) Consolas,
     monospace;
   color: #746085;
 }
 .trace-variables output {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #615071;
 }
@@ -261,13 +261,13 @@ onBeforeUnmount(pause);
   padding: 16px 17px;
   min-height: 110px;
   color: #6d5d7e;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.9;
 }
 .line-indicator {
   font-weight: 700;
   color: #655175;
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 .trace-explanation p {
   margin: 7px 0 0;
@@ -279,7 +279,7 @@ onBeforeUnmount(pause);
   padding: 3px 8px;
   margin-top: 8px;
   border-radius: 5px;
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 .condition-result.false {
@@ -298,20 +298,20 @@ onBeforeUnmount(pause);
   width: 39px;
 }
 .trace-caption {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #766783;
   line-height: 1.9;
   margin: 0 0 15px;
 }
 @media (max-width: 767px) {
   .code-player-heading h3 {
-    font-size: 15px;
+    font-size: var(--text-lg);
   }
   .code-player-heading > svg {
     display: none;
   }
   .trace-parameters {
-    font-size: 10px;
+    font-size: var(--text-xs);
     line-height: 2;
   }
   .guided-code li {
@@ -320,10 +320,10 @@ onBeforeUnmount(pause);
     gap: 6px;
   }
   .guided-code code {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .code-line-number {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .trace-variables {
     gap: 6px;
@@ -334,13 +334,13 @@ onBeforeUnmount(pause);
     gap: 6px;
   }
   .trace-variables label {
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
   .trace-variables output {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .trace-explanation {
-    font-size: 13px;
+    font-size: var(--text-md);
     padding: 15px;
     min-height: 140px;
   }
@@ -348,7 +348,7 @@ onBeforeUnmount(pause);
     gap: 7px;
   }
   .trace-playback > .button {
-    font-size: 11px;
+    font-size: var(--text-sm);
     min-height: 44px;
     padding: 10px 11px;
   }
@@ -357,7 +357,7 @@ onBeforeUnmount(pause);
     height: 44px;
   }
   .trace-caption {
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
 }
 @media (prefers-reduced-motion: reduce) {

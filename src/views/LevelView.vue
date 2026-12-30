@@ -9,6 +9,7 @@ import {
 } from '../content/courses/catalog.js';
 import { projectsFor } from '../content/courses/projects.js';
 import { useCourses } from '../composables/useCourses.js';
+import { usePageTitle } from '../composables/usePageTitle.js';
 import AppIcon from '../components/AppIcon.vue';
 import ThemeVideos from '../components/courses/ThemeVideos.vue';
 const route = useRoute(),
@@ -18,6 +19,7 @@ const route = useRoute(),
 const levelId = computed(() => route.params.niveau);
 const level = computed(() => levelById(levelId.value));
 const { course, complete } = useCourses(levelId);
+usePageTitle(() => level.value?.title);
 const finished = computed(() => chapters.value.flatMap((c) => c.lessons).filter(complete).length);
 const total = computed(() => chapters.value.reduce((n, c) => n + c.lessons.length, 0));
 let request = 0;

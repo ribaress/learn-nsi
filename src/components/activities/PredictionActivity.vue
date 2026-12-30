@@ -180,7 +180,7 @@ function verify() {
   color: #756282;
   border-radius: 8px;
   min-height: 44px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.6;
   min-width: 0;
@@ -197,7 +197,7 @@ function verify() {
     padding: 4px;
   }
   .learning-mode-switch button {
-    font-size: 11px;
+    font-size: var(--text-sm);
     padding: 10px 7px;
   }
   .learning-mode-switch button > svg {

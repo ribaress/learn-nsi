@@ -51,24 +51,28 @@ watch(
         exercices.
       </p>
     </div>
-    <label
-      >Programme à explorer<select v-model="selected">
-        <option v-for="level in levels" :key="level.id" :value="level.id">{{ level.title }}</option>
-      </select></label
-    >
-    <p class="small">
-      Références officielles vérifiées le 1er novembre 2026.
-      <a
-        class="text-link"
-        :href="officialSource(selected).url"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Ouvrir le programme officiel ↗</a
+    <div class="coverage-toolbar">
+      <label
+        >Programme à explorer<select v-model="selected">
+          <option v-for="level in levels" :key="level.id" :value="level.id">
+            {{ level.title }}
+          </option>
+        </select></label
       >
-    </p>
+      <p class="small">
+        Références officielles vérifiées le 1er novembre 2026.
+        <a
+          class="text-link"
+          :href="officialSource(selected).url"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Ouvrir le programme officiel ↗</a
+        >
+      </p>
+    </div>
     <p v-if="loading" role="status">Lecture de la matrice de couverture…</p>
     <p v-if="error" role="alert">{{ error }}</p>
-    <section v-else-if="!loading" class="panel">
+    <section v-else-if="!loading" class="panel coverage-panel">
       <h2>
         {{ rows.filter((r) => r.lessons.length).length }} / {{ rows.length }} capacités reliées
       </h2>

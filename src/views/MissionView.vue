@@ -3,6 +3,7 @@ import { computed, watch, watchEffect } from 'vue';
 import { useRoute } from 'vue-router';
 import { missions, missionById, sources, reviewCriteria, hintsFor } from '../content/missions.js';
 import { useProgress } from '../composables/useProgress.js';
+import { usePageTitle } from '../composables/usePageTitle.js';
 import { activityComplete, reflectionComplete } from '../domain/progress.js';
 import AppIcon from '../components/AppIcon.vue';
 import UnderstandingActivity from '../components/activities/UnderstandingActivity.vue';
@@ -27,6 +28,7 @@ const activity = computed(() => {
   if (!current.value.activity[round]) current.value.activity[round] = {};
   return current.value.activity[round];
 });
+usePageTitle(() => mission.value?.title);
 const steps = ['Découvrir', 'Manipuler', 'Expliquer', 'Bilan'];
 const availableStep = computed(() =>
   mission.value ? unlockedMissionStep(current.value, mission.value.rounds) : 0
@@ -95,11 +97,11 @@ function modelToggle(event) {
         :title="i > availableStep ? 'Réponds dans l’étape précédente pour continuer.' : undefined"
         @click="setStep(i)"
       >
-        <span>{{ i + 1 }}</span
-        >{{ step }}
+        <span class="step-number">{{ i + 1 }}</span
+        >{{ step }}<AppIcon v-if="i > availableStep" class="step-lock" name="lock" :size="15" />
       </button>
     </nav>
-    <GameProgress compact />
+    <GameProgress slim />
     <div class="lesson-layout">
       <section class="lesson-content panel">
         <template v-if="current.step === 0"
