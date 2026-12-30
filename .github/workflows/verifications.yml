@@ -1,0 +1,77 @@
+name: Vérifications
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Un nouveau commit sur une pull request remplace la vérification en cours.
+# Sur main, chaque commit a son propre groupe : aucune vérification n’est annulée.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  qualite:
+    name: Mise en forme, tests unitaires et build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        id: installation
+      - run: npm run format:check
+      # Une fois l’installation réussie, un échec n’empêche pas les vérifications suivantes.
+      - run: npm test
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+      - run: npm run build
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+
+  solutions:
+    name: Solutions Python et SQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:solutions
+
+  navigateur:
+    name: Tests navigateur
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Playwright utilise le Chrome préinstallé sur l’image Ubuntu (channel: 'chrome').
+      - run: google-chrome --version
+      - run: npm run test:e2e
+      # Dossier outputDir de playwright.config.js : os.tmpdir() vaut /tmp sur l’image Ubuntu.
+      - name: Conserver les captures des échecs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: captures-playwright-${{ github.run_attempt }}
+          path: /tmp/atelier-nsi-test-results/
+          retention-days: 7

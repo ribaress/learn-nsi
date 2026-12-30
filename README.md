@@ -179,6 +179,24 @@ npm run preview
 
 Arrêter le serveur avec **Ctrl+C** dans son terminal. Après une modification des sources, relancer `npm run build` avant de consulter le résultat avec `npm run preview`.
 
+### Vérifications automatiques sur GitHub
+
+Le workflow GitHub Actions `.github/workflows/verifications.yml` relance ces vérifications sur une machine Ubuntu neuve, avec Node.js 24, à chaque envoi de commits sur `main` et à chaque création ou mise à jour d’une pull request. Il signale une régression sans dépendre d’un lancement manuel. Il dispose seulement d’un accès en lecture au dépôt et **ne publie pas le site**.
+
+Trois tâches s’exécutent en parallèle, chacune après son propre `npm ci` :
+
+| Tâche affichée sur GitHub               | Commandes locales équivalentes                      | Ce qu’un échec signale                                                            |
+| --------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Mise en forme, tests unitaires et build | `npm run format:check`, `npm test`, `npm run build` | Fichier mal mis en forme, règle ou contenu incorrect, site impossible à compiler. |
+| Solutions Python et SQL                 | `npm run test:solutions`                            | Correction d’un exercice refusée par ses propres tests dans le vrai Pyodide.      |
+| Tests navigateur                        | `npm run test:e2e`                                  | Parcours cassé dans Chrome.                                                       |
+
+Le résultat apparaît dans l’onglet **Actions** du dépôt et au bas de chaque pull request. Dans la première tâche, les trois commandes sont toutes lancées même si l’une échoue. Un nouveau commit sur une pull request annule la vérification précédente devenue inutile.
+
+Si un test navigateur échoue, ouvrir l’exécution concernée dans **Actions** : la section **Artifacts** propose pendant 7 jours l’archive `captures-playwright-` suivie du numéro de tentative, avec la capture d’écran de chaque test en échec. Pour reproduire le problème, lancer la commande équivalente sur l’ordinateur, par exemple `npm run test:e2e -- videos.spec.js` pour un seul fichier.
+
+L’installation télécharge les dépendances npm (conservées en cache d’une exécution à l’autre) et la roue SQLite : une panne de ces services peut faire échouer une tâche sans erreur dans le projet. Dans ce cas, relancer la tâche depuis **Actions**.
+
 ### Résoudre les problèmes de lancement
 
 - **Version de Node trop ancienne** : vérifier `node --version`. Utiliser le lanceur Windows fourni sur cet ordinateur, ou installer une version compatible puis rouvrir le terminal.
@@ -189,7 +207,7 @@ Arrêter le serveur avec **Ctrl+C** dans son terminal. Après une modification d
 - **Pas de dossier `dist/`** : exécuter `npm run build` avant `npm run preview`.
 - **Python ne se charge pas** : vérifier la connexion et relancer l’exercice. Si les fichiers `public/python/` manquent, exécuter `npm install` ou `npm run build` pour les recréer.
 
-Les tests navigateur utilisent Google Chrome installé et un serveur dédié sur http://localhost:4180. Ce port distinct évite de tester par erreur un ancien build ouvert sur le port 4173. Ils couvrent le parcours complet, la reprise, les variantes accompagnées, le transfert JSON, les prolongements, l’exécution réelle de Python, les erreurs, l’arrêt, le délai maximal et le format 360 px. Playwright peut lancer le serveur de test automatiquement si aucun n’est déjà ouvert. Les résultats temporaires des tests sont écrits dans le dossier temporaire du système.
+Les tests navigateur utilisent Google Chrome installé et un serveur dédié sur http://localhost:4180. Ce port distinct évite de tester par erreur un ancien build ouvert sur le port 4173. Ils couvrent le parcours complet, la reprise, les variantes accompagnées, le transfert JSON, les prolongements, l’exécution réelle de Python, les erreurs, l’arrêt, le délai maximal et le format 360 px. Playwright peut lancer le serveur de test automatiquement si aucun n’est déjà ouvert. Les résultats temporaires, dont les captures d’écran des tests en échec, sont écrits dans le sous-dossier `atelier-nsi-test-results` du dossier temporaire du système (`%TEMP%` sous Windows, `/tmp` sous Linux) et remplacés à chaque lancement.
 
 Pour vérifier seulement les trois améliorations pédagogiques :
 
@@ -301,6 +319,7 @@ src/python/        Worker Pyodide et gestion des exécutions
 src/views/         Parcours, missions, vidéos, bilan, sauvegarde, sources, défis
 tests/unit/        Contrats des validateurs et de la progression
 tests/e2e/         Scénarios navigateur
+.github/workflows/ Vérifications automatiques sur GitHub
 ```
 
 Pour modifier l’atelier introductif, commencer par `src/content/missions.js`. Pour les nouveaux parcours, lire [le contrat de contenu](docs/course-authoring.md), puis modifier le chapitre du niveau concerné. Chaque `coverage.js` recense indépendamment les capacités officielles ; les tests détectent une capacité sans leçon, des références inconnues, une rubrique vide ou un nombre insuffisant d’exemples, d’exercices et d’adaptations. Exécuter `npm run content:index` après une modification du sommaire, puis les tests et le build.
