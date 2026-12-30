@@ -5,3 +5,4 @@ public/python/
 test-results/
 playwright-report/
 .tools/
+.claude/
