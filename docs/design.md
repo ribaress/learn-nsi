@@ -4,7 +4,7 @@ Premier chapitre commun : comprendre, ordonner, décomposer, prévoir, tester, p
 
 ## Système visuel
 
-Référence de conception générée avec Image Gen : `C:/Users/RIBA Sergino/.codex/generated_images/01a18e00-7d82-7393-834f-056c20075717/exec-dbf3e8f1-bc03-44be-9533-acc041ba99cd.png`.
+Référence de conception générée avec Image Gen (image locale, non incluse dans le dépôt).
 
 Fond gris lavande très clair #f7f7fc ; surfaces blanches ; encre #25233f ; accent #7160d8 ; menthe, pêche et jaune pâle pour les étapes. Plus Jakarta Sans auto-hébergée. Sidebar blanche, parcours en lignes numérotées, panneau de chapitre lavande, colonne des compétences. Rayon 16–20 px, bordures légères, ombres limitées. Animations motivées par les actions, reduced-motion respecté. Sur mobile : navigation compacte et activité en colonne. Les livres, boîtes et grilles sont natifs et manipulables.
 
