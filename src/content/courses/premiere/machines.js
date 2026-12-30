@@ -8,6 +8,7 @@ import {
   test as t,
   source
 } from './authoring.js';
+import { tuple } from '../../../domain/python-value.js';
 const cpu = (changes) =>
   source(
     '3.2 Architecture Von Neumann — simulation assembleur, activités 1 et 2.3',
@@ -113,7 +114,7 @@ export default {
           'demi_additionneur',
           'a, b',
           'def demi_additionneur(a, b):\n    return (int(a != b), int(a == 1 and b == 1))',
-          [t([0, 0], [0, 0]), t([1, 0], [1, 0]), t([1, 1], [0, 1])],
+          [t([0, 0], tuple(0, 0)), t([1, 0], tuple(1, 0)), t([1, 1], tuple(0, 1))],
           [
             'La somme vaut le XOR des entrées.',
             'La retenue vaut leur AND.',

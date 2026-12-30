@@ -8,6 +8,7 @@ import {
   test as t,
   source
 } from './authoring.js';
+import { tuple } from '../../../domain/python-value.js';
 const listes = (changes) =>
   source(
     '2.1 Listes — exercice des jours et parcours d’une matrice',
@@ -70,7 +71,7 @@ export default {
           frames: [
             {
               line: 1,
-              variables: { resultat: [3, 2] },
+              variables: { resultat: tuple(3, 2) },
               explanation: 'Deux nombres sont regroupés.'
             },
             { line: 2, variables: { q: 3, r: 2 }, explanation: 'Les positions sont décomposées.' }
@@ -98,7 +99,7 @@ export default {
           'quotient_reste',
           'a, b',
           'def quotient_reste(a, b):\n    return (a//b, a%b)',
-          [t([23, 7], [3, 2]), t([0, 3], [0, 0])],
+          [t([23, 7], tuple(3, 2)), t([0, 3], tuple(0, 0))],
           [
             'Le quotient entier utilise //.',
             'Le reste utilise %.',
@@ -114,7 +115,7 @@ export default {
           'deplacer',
           'point, dx, dy',
           'def deplacer(point, dx, dy):\n    x, y = point\n    return (x+dx, y+dy)',
-          [t([[2, 3], -1, 4], [1, 7]), t([[0, 0], 0, 0], [0, 0])],
+          [t([tuple(2, 3), -1, 4], tuple(1, 7)), t([tuple(0, 0), 0, 0], tuple(0, 0))],
           [
             'Décompose les deux coordonnées.',
             'Ajoute dx à x et dy à y.',

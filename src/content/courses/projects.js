@@ -1,3 +1,4 @@
+import { tuple } from '../../domain/python-value.js';
 const example = (title, input, reasoning, result) => ({ title, input, reasoning, result });
 const answer = (id, title, prompt, value, hints, explanation, choices) => ({
   id,
@@ -530,10 +531,7 @@ const maze = {
             0,
             0
           ],
-          expected: [
-            [0, 1],
-            [1, 0]
-          ]
+          expected: [tuple(0, 1), tuple(1, 0)]
         },
         { args: [[[0]], 0, 0], expected: [] }
       ],

@@ -78,6 +78,9 @@ Exercices : champs communs `id,title,kind,prompt,hints` (trois aides spécifique
 - `python` : `functionName`, `starter`, `tests:[{args,expected,expectedError?}]`,
   `files?` (objet nom → texte de modules auxiliaires), `solutionFiles?`,
   `dataFiles?` (données de lecture .txt, .csv ou .json préparées à chaque essai).
+  Un tuple s’écrit `tuple(3, 2)` (`src/domain/python-value.js`) dans `args`, `expected` et
+  les `variables` d’une trace : l’élève reçoit un vrai tuple et lit `(3, 2)`. Écrire
+  `[3, 2]` afficherait une liste ; `npm run test:solutions` signale l’oubli dans `expected`.
 - `sql` : `setup` (script SQL), `starter`, `expected` (tableau de lignes),
   `verifyQuery?` (pour contrôler INSERT/UPDATE/DELETE), `ordered?` (false par défaut).
   Sans `verifyQuery`, le code peut enchaîner plusieurs instructions : toutes sont

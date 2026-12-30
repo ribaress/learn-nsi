@@ -1,4 +1,5 @@
 import { answer, python, sql } from './helpers.js';
+import { tuple } from '../../domain/python-value.js';
 
 const names = ['alice', 'bob', 'etienne', 'hector', 'lea', 'nathan', 'paul'];
 const furniture = `CREATE TABLE Clients(id INTEGER PRIMARY KEY, nom TEXT, prenom TEXT, adresse TEXT, ville TEXT);
@@ -397,17 +398,9 @@ export default {
           '        total = 0\n        for site, poids in self.predecesseurs:\n            total += poids\n        self.popularite = total\n        return total'
         ),
         [
-          [
-            [
-              [
-                ['site2', 4],
-                ['site4', 2]
-              ]
-            ],
-            [6, 6]
-          ],
-          [[[]], [0, 0]],
-          [[[['unique', 9]]], [9, 9]]
+          [[[tuple('site2', 4), tuple('site4', 2)]], tuple(6, 6)],
+          [[[]], tuple(0, 0)],
+          [[[tuple('unique', 9)]], tuple(9, 9)]
         ],
         [
           'Chaque élément contient deux informations ; seule l’une doit être additionnée.',

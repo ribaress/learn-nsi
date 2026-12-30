@@ -6,6 +6,7 @@ import {
   dynamicFrames,
   textSearchFrames
 } from '../../domain/course-learning.js';
+import { formatPython } from '../../domain/python-value.js';
 const props = defineProps({ type: String, config: Object, state: Object });
 const emit = defineEmits(['observe']);
 const playing = ref(false);
@@ -103,6 +104,8 @@ const frames = computed(() => {
   }
   return list;
 });
+// Dans une trace, un texte décrit l’état (« 4→8→None ») : il s’affiche sans guillemets.
+const show = (value) => (typeof value === 'string' ? value : formatPython(value));
 const cursor = computed(() =>
   Math.max(0, Math.min(props.state.cursor || 0, frames.value.length - 1))
 );
@@ -205,7 +208,7 @@ onBeforeUnmount(stop);
     <dl v-if="frame.variables" class="variable-cards">
       <div v-for="(value, name) in frame.variables" :key="name">
         <dt>{{ name }}</dt>
-        <dd>{{ JSON.stringify(value) }}</dd>
+        <dd>{{ show(value) }}</dd>
       </div>
     </dl>
     <p class="lab-observation" aria-live="polite">{{ frame.explanation }}</p>

@@ -1,5 +1,4 @@
 """Exécute un essai indépendant et renvoie uniquement des valeurs JSON."""
-import copy
 import json
 import math
 import os
@@ -9,6 +8,30 @@ import tempfile
 import traceback
 
 request = json.loads(__atelier_request)
+# JSON ne connaît pas les tuples : même convention que src/domain/python-value.js.
+TUPLE = "__tuple__"
+
+
+def decode(value):
+    """Construit des valeurs neuves, avec de vrais tuples."""
+    if isinstance(value, list):
+        return [decode(item) for item in value]
+    if isinstance(value, dict):
+        if value.keys() == {TUPLE}:
+            return tuple(decode(item) for item in value[TUPLE])
+        return {key: decode(item) for key, item in value.items()}
+    return value
+
+
+def encode(value):
+    """Prépare l’affichage d’une valeur déjà acceptée par clean, en gardant ses tuples."""
+    if isinstance(value, tuple):
+        return {TUPLE: [encode(item) for item in value]}
+    if isinstance(value, list):
+        return [encode(item) for item in value]
+    if isinstance(value, dict):
+        return {str(key): encode(item) for key, item in value.items()}
+    return value
 
 
 def clean(value):
@@ -64,9 +87,10 @@ def python_run():
                 raise ValueError("Définis une fonction nommée " + request["functionName"] + ".")
             for test in request.get("tests", []):
                 try:
-                    actual = clean(function(*copy.deepcopy(test.get("args", []))))
-                    passed = not test.get("expectedError") and same(actual, test.get("expected"), test.get("tolerance", 0))
-                    results.append({**test, "actual": actual, "passed": passed})
+                    value = function(*decode(test.get("args", [])))
+                    actual, expected = clean(value), clean(decode(test.get("expected")))
+                    passed = not test.get("expectedError") and same(actual, expected, test.get("tolerance", 0))
+                    results.append({**test, "actual": encode(value), "passed": passed})
                 except Exception as error:
                     error_type = type(error).__name__
                     passed = error_type == test.get("expectedError")

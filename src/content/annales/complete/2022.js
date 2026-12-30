@@ -1,4 +1,5 @@
 import { answer, python, sql } from '../helpers.js';
+import { tuple } from '../../../domain/python-value.js';
 
 function a(question, title, prompt, value, hints, resolution, writingPrompt) {
   return answer(title, prompt, value, hints, resolution, {
@@ -1422,10 +1423,10 @@ export default {
             'tab',
             '    nombre = 0\n    minimum = 0\n    for variation in tab:\n        if variation < 0:\n            nombre += 1\n            if variation < minimum:\n                minimum = variation\n    return nombre, minimum',
             [
-              [[[1, -4, 2, -1, 3]], [2, -4]],
-              [[[1, 5, 3, 1]], [0, 0]],
-              [[[0, 0]], [0, 0]],
-              [[[-2, -2, -5]], [3, -5]]
+              [[[1, -4, 2, -1, 3]], tuple(2, -4)],
+              [[[1, 5, 3, 1]], tuple(0, 0)],
+              [[[0, 0]], tuple(0, 0)],
+              [[[-2, -2, -5]], tuple(3, -5)]
             ],
             [
               'Le compteur et l’amplitude sont deux accumulateurs différents.',

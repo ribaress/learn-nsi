@@ -1,4 +1,5 @@
 import { answer, python, sql } from '../helpers.js';
+import { tuple } from '../../../domain/python-value.js';
 
 const a = (question, title, prompt, value, hints, resolution, writingPrompt) =>
   answer(title, prompt, value, hints, resolution, {
@@ -445,10 +446,10 @@ export default {
             'def denivele(altitudes):\n    pass',
             'def denivele(altitudes):\n    positif=0\n    negatif=0\n    for i in range(1,len(altitudes)):\n        d=altitudes[i]-altitudes[i-1]\n        if d>0:\n            positif+=d\n        else:\n            negatif-=d\n    return positif,negatif',
             [
-              [[[1400, 1420, 1450, 1450, 1440, 1390, 1380, 1420]], [90, 70]],
-              [[[3, 3, 3]], [0, 0]],
-              [[[10, 5, 8]], [3, 5]],
-              [[[]], [0, 0]]
+              [[[1400, 1420, 1450, 1450, 1440, 1390, 1380, 1420]], tuple(90, 70)],
+              [[[3, 3, 3]], tuple(0, 0)],
+              [[[10, 5, 8]], tuple(3, 5)],
+              [[[]], tuple(0, 0)]
             ],
             [
               'Il y a une différence de moins que de points.',
@@ -468,7 +469,7 @@ export default {
             'def asc_desc(trace):\n    pass',
             'def asc_desc(trace):\n    montee=descente=plat=0\n    for i in range(1,len(trace)):\n        duree=trace[i]["tsp"]-trace[i-1]["tsp"]\n        delta=trace[i]["alt"]-trace[i-1]["alt"]\n        if delta>0:\n            montee+=duree\n        elif delta<0:\n            descente+=duree\n        else:\n            plat+=duree\n    return montee,descente,plat',
             [
-              [[trace], [0, 12, 0]],
+              [[trace], tuple(0, 12, 0)],
               [
                 [
                   [
@@ -478,7 +479,7 @@ export default {
                     { alt: 0, tsp: 15 }
                   ]
                 ],
-                [3, 7, 5]
+                tuple(3, 7, 5)
               ],
               [
                 [
@@ -487,7 +488,7 @@ export default {
                     { alt: 0, tsp: 10 }
                   ]
                 ],
-                [0, 0, 9]
+                tuple(0, 0, 9)
               ]
             ],
             [

@@ -11,6 +11,8 @@ await pyodide.loadPackage('sqlite3');
 let checked = 0,
   failed = 0,
   answers = 0;
+// La comparaison accepte une liste pour un tuple ; l’affichage, lui, doit les distinguer.
+const tuples = (value) => (JSON.stringify(value) ?? '').split('"__tuple__"').length - 1;
 const selected = new Set(
   process.argv
     .filter((arg) => arg.startsWith('--annale='))
@@ -52,6 +54,11 @@ for (const level of ['snt', 'premiere', 'terminale']) {
         checked++;
         if (result.error || !result.results?.length || !result.results.every((r) => r.passed)) {
           console.error(`${level}/${lesson.id}/${exercise.id}: ${JSON.stringify(result)}`);
+          failed++;
+        } else if (result.results.some((r) => tuples(r.actual) !== tuples(r.expected))) {
+          console.error(
+            `${level}/${lesson.id}/${exercise.id} : la solution et le résultat attendu ne contiennent pas les mêmes tuples ; écrire tuple(...) dans les tests`
+          );
           failed++;
         }
       } catch (error) {

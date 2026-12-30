@@ -2,6 +2,7 @@
 import { ref, computed, onBeforeUnmount, nextTick, watch } from 'vue';
 import AppIcon from './AppIcon.vue';
 import { PythonRunner } from '../python/runner.js';
+import { formatPython } from '../domain/python-value.js';
 const props = defineProps({
   modelValue: String,
   functionName: String,
@@ -35,6 +36,8 @@ watch(
     error.value = '';
   }
 );
+// Une requête SQL renvoie des lignes, pas une valeur Python.
+const show = (value) => (props.mode === 'sql' ? JSON.stringify(value) : formatPython(value));
 const busy = computed(() => ['loading', 'running'].includes(status.value));
 const labels = {
   idle: 'Python se chargera au premier essai.',
@@ -215,7 +218,7 @@ onBeforeUnmount(() => runner.dispose());
                 <code>{{
                   mode === 'sql'
                     ? 'Résultat de la requête'
-                    : `${functionName}(${t.args.map((a) => JSON.stringify(a)).join(', ')})`
+                    : `${functionName}(${t.args.map(formatPython).join(', ')})`
                 }}</code>
                 <details v-if="t.error">
                   <summary>Voir l’erreur</summary>
@@ -223,11 +226,11 @@ onBeforeUnmount(() => runner.dispose());
                 </details>
               </td>
               <td v-if="revealExpected">
-                <code>{{ t.expectedError || JSON.stringify(t.expected) }}</code>
+                <code>{{ t.expectedError || show(t.expected) }}</code>
               </td>
               <td>
                 <AppIcon :name="t.passed ? 'check' : 'close'" :size="15" />{{
-                  t.actual === null ? 'None / NULL' : JSON.stringify(t.actual)
+                  t.error ? 'Erreur' : t.expectedError && t.passed ? t.actual : show(t.actual)
                 }}
               </td>
             </tr>

@@ -91,6 +91,35 @@ test('le moteur traite les listes, dictionnaires, booléens, modules et SQL dans
   expect(result).toEqual(Array.from({ length: 5 }, () => ({ error: undefined, passed: true })));
 });
 
+test('la leçon sur les tuples montre des tuples, et une liste quand l’élève renvoie une liste', async ({
+  page
+}) => {
+  await prepareCourse(page, '/#/niveau/premiere/chapitre/construits/lecon/premiere-tuples', {
+    attempted: ['p-c1', 'p-c2']
+  });
+  await page.getByRole('button', { name: '2 Manipuler', exact: true }).click();
+  const variables = page.locator('.variable-cards');
+  await page.getByRole('button', { name: 'Une étape', exact: true }).waitFor();
+  while (await page.getByRole('button', { name: 'Précédent', exact: true }).isEnabled())
+    await page.getByRole('button', { name: 'Précédent', exact: true }).click();
+  await expect(variables).toContainText('(3, 2)');
+  await page.getByRole('button', { name: '3 Exercices', exact: true }).click();
+  const exercise = page.locator('#exercice-p-c3');
+  const run = async (code) => {
+    await exercise.locator('.code-area textarea').fill(code);
+    await exercise.getByRole('button', { name: 'Exécuter les tests' }).click();
+    return exercise.getByRole('row').nth(1).getByRole('cell');
+  };
+  let cells = await run(
+    'def deplacer(point, dx, dy):\n    assert type(point) is tuple\n    return (point[0]+dx, point[1]+dy)'
+  );
+  await expect(cells).toHaveText(['deplacer((2, 3), -1, 4)', '(1, 7)', '(1, 7)'], {
+    timeout: 45000
+  });
+  cells = await run('def deplacer(point, dx, dy):\n    return [point[0]+dx, point[1]+dy]');
+  await expect(cells).toHaveText(['deplacer((2, 3), -1, 4)', '(1, 7)', '[1, 7]']);
+});
+
 test('la navigation des niveaux fonctionne sur téléphone sans débordement', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/#/niveau/terminale');

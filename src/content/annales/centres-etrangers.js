@@ -1,4 +1,5 @@
 import { answer, python, sql } from './helpers.js';
+import { tuple } from '../../domain/python-value.js';
 
 const tree = [
   26,
@@ -217,7 +218,7 @@ export default {
       ),
       python(
         'Passer au lendemain',
-        'Question 4b. Programme jour_suivant(date) et renvoie le tuple du lendemain : (nom_jour,numero_jour,numero_mois,annee). Février vaut toujours 28 jours. Les données de test fournies sous forme de listes JSON deviennent des séquences Python ; le résultat tuple est accepté.',
+        'Question 4b. Programme jour_suivant(date) et renvoie le tuple du lendemain : (nom_jour,numero_jour,numero_mois,annee). Février vaut toujours 28 jours. La date reçue est aussi un tuple.',
         'jour_suivant',
         calendar + '\ndef jour_suivant(date):\n    pass',
         calendar +
@@ -234,11 +235,11 @@ def jour_suivant(date):
             annee += 1
     return nom, jour, numero_mois, annee`,
         [
-          [[['samedi', 21, 10, 1995]], ['dimanche', 22, 10, 1995]],
-          [[['mardi', 31, 10, 1995]], ['mercredi', 1, 11, 1995]],
-          [[['samedi', 31, 12, 2022]], ['dimanche', 1, 1, 2023]],
-          [[['dimanche', 28, 2, 2021]], ['lundi', 1, 3, 2021]],
-          [[['jeudi', 30, 4, 2020]], ['vendredi', 1, 5, 2020]]
+          [[tuple('samedi', 21, 10, 1995)], tuple('dimanche', 22, 10, 1995)],
+          [[tuple('mardi', 31, 10, 1995)], tuple('mercredi', 1, 11, 1995)],
+          [[tuple('samedi', 31, 12, 2022)], tuple('dimanche', 1, 1, 2023)],
+          [[tuple('dimanche', 28, 2, 2021)], tuple('lundi', 1, 3, 2021)],
+          [[tuple('jeudi', 30, 4, 2020)], tuple('vendredi', 1, 5, 2020)]
         ],
         [
           'L’avancement du nom du jour ne dépend pas de la durée du mois.',

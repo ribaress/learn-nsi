@@ -316,6 +316,7 @@ src/content/videos.js   Questions de visionnage par thème et utilitaires vidéo
 src/content/video-list.js Vidéos explicatives vérifiées, par niveau et chapitre
 src/domain/        Validation des exercices et des sauvegardes
 src/domain/annales.js Déblocage des corrigés et filtrage des annales
+src/domain/python-value.js Affichage des valeurs comme en Python (tuples, True, None)
 src/composables/   État Vue, persistance et titre de la page
 src/components/    Illustrations, activités, éditeur et éléments partagés
 src/components/courses/ Cadre des leçons, laboratoires, définitions, aides, vidéos et récompenses

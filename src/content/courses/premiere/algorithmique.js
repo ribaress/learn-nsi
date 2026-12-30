@@ -8,6 +8,7 @@ import {
   test as t,
   source
 } from './authoring.js';
+import { tuple } from '../../../domain/python-value.js';
 const parcours = (changes) =>
   source(
     '4.1 Extremums et moyennes — maximum, moyenne et occurrences',
@@ -126,7 +127,11 @@ export default {
           'bilan',
           'tab',
           'def bilan(tab):\n    assert len(tab)>0\n    minimum=tab[0]\n    maximum=tab[0]\n    total=0\n    for valeur in tab:\n        if valeur<minimum:\n            minimum=valeur\n        if valeur>maximum:\n            maximum=valeur\n        total+=valeur\n    return (minimum,maximum,total/len(tab))',
-          [t([[-5, -1, -3]], [-5, -1, -3]), t([[8]], [8, 8, 8]), t([[2, 4, 6]], [2, 6, 4])],
+          [
+            t([[-5, -1, -3]], tuple(-5, -1, -3)),
+            t([[8]], tuple(8, 8, 8)),
+            t([[2, 4, 6]], tuple(2, 6, 4))
+          ],
           [
             'Initialise les deux extrema à la première case.',
             'Initialise séparément total à zéro.',
@@ -534,27 +539,9 @@ export default {
           'a, b',
           'def distance2(a, b):\n    return (a[0]-b[0])**2 + (a[1]-b[1])**2',
           [
-            t(
-              [
-                [1, 2],
-                [4, 6]
-              ],
-              25
-            ),
-            t(
-              [
-                [0, 0],
-                [0, 0]
-              ],
-              0
-            ),
-            t(
-              [
-                [-1, 2],
-                [2, -2]
-              ],
-              25
-            )
+            t([tuple(1, 2), tuple(4, 6)], 25),
+            t([tuple(0, 0), tuple(0, 0)], 0),
+            t([tuple(-1, 2), tuple(2, -2)], 25)
           ],
           [
             'Calcule séparément les différences de coordonnées.',
